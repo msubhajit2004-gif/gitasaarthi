@@ -1,0 +1,45 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\footnotesize}]
+  \node[ext] (person) at (0,0) {Person};
+  \node[dfdproc, minimum size=3cm] (core) at (6.4,0) {0.0\\GitaSaarthi};
+  \node[ext] (admin) at (13.0,2.4) {Admin};
+  \node[ext] (gem) at (13.0,-2.4) {Google Gemini\\(optional)};
+  \draw[flow] ([yshift=0.3cm]person.east) -- node[lbl, above]{message, journal, mood} ([yshift=0.3cm]person.east -| core.west);
+  \draw[flow] ([yshift=-0.3cm]person.east -| core.west) -- node[lbl, below]{reply, verse, practice} ([yshift=-0.3cm]person.east);
+  \draw[flow] ([yshift=-0.35cm]admin.west) -- node[lbl, below, pos=0.5]{search, mark reviewed} (core.35);
+  \draw[flow] (core.60) -- node[lbl, above, pos=0.5]{figures, users, alerts} ([yshift=0.35cm]admin.west);
+  \draw[flow, dashed] (core.-35) -- node[lbl, above, pos=0.5]{prompt} ([yshift=0.35cm]gem.west);
+  \draw[flow, dashed] ([yshift=-0.35cm]gem.west) -- node[lbl, below, pos=0.5]{reply} (core.-60);
+\end{tikzpicture}
+\caption{Level 0 data flow diagram: the whole system as one process with its three outside parties. The Gemini flows are dashed because they exist only when a person has switched Gemini on.}
+\label{fig:dfd0}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\scriptsize}]
+  \node[ext, minimum width=2.4cm] (person) at (-0.4,0.3) {Person\\(browser)};
+  \node[dfdproc, minimum size=2.2cm] (p1) at (4.0,2.2)  {1.0\\Sign in and\\check session};
+  \node[dfdproc, minimum size=2.2cm] (p2) at (8.0,2.2)  {2.0\\Check crisis\\and intent};
+  \node[dfdproc, minimum size=2.2cm] (p3) at (12.0,2.2) {3.0\\Find feeling\\and verse};
+  \node[dfdproc, minimum size=2.2cm] (p4) at (12.0,-1.6) {4.0\\Ask Gemini\\(if on)};
+  \node[dfdproc, minimum size=2.2cm] (p5) at (8.0,-1.6) {5.0\\Show reply};
+  \node[dfdproc, minimum size=2.2cm] (p6) at (4.0,-1.6) {6.0\\Save events\\and data};
+  \node[store] (d1) at (1.0,-4.4) {D1  users, sessions};
+  \node[store] (d2) at (6.0,-4.4) {D2  user\_data};
+  \node[store] (d3) at (11.0,-4.4) {D3  events};
+  \draw[flow] (person) -- node[lbl, above, sloped, pos=0.5]{request} (p1);
+  \draw[flow] (p1) -- node[lbl, above]{user} (p2);
+  \draw[flow] (p2) -- node[lbl, above]{feeling} (p3);
+  \draw[flow] (p3) -- node[lbl, right]{verse} (p4);
+  \draw[flow] (p4) -- node[lbl, above]{text} (p5);
+  \draw[flow] (p5) -- node[lbl, above]{turn} (p6);
+  \draw[flow] (p6) -- node[lbl, below, sloped, pos=0.45]{reply} (person);
+  \draw[flow, dashed] (p1.south) -- (d1.north);
+  \draw[flow, dashed] (p6.south) -- (d2.north);
+  \draw[flow, dashed] (p6.south east) -- (d3.north west);
+\end{tikzpicture}
+\caption{Level 1 data flow diagram: the six sub-processes that handle one message and the three data stores. Crisis wording leaves process 2.0 directly for process 5.0, which shows Safe Harbor.}
+\label{fig:dfd1}
+\end{figure}

@@ -1,0 +1,104 @@
+\chapter{The Conversation Engine}
+
+This chapter describes the part of the system that decides what Krishna says. It runs in the browser, needs no network and is the same code whether or not Gemini is switched on. It was also the part that first failed in use, so the chapter starts with the failures, then the repair.
+
+\section{What Went Wrong First}
+
+The first version of the engine matched a message against keyword stems and returned a feeling only on an exact hit. Any other message fell to one picker with four fixed options: burnout, anxiety, fear of failure and heartbreak. The problem was measured before anything was changed, on the 43 cases described in Section 9.2:
+
+\begin{itemize}
+  \item A feeling put in other words fell to the picker: ``I miss my grandfather'', ``I had a fight with my mom'', ``I can't sleep at night'', ``I feel nothing, empty inside'', ``my salary is not enough'', and the Hinglish ``bahut tension hai''.
+  \item A question about the Gita got the same picker. ``What is karma?'' and ``who is Krishna?'' both did.
+  \item Greetings, thanks and short replies also got the picker. ``Good morning'', ``thank you Krishna'' and ``yes'' were treated as a feeling that was not yet named.
+  \item After the first verse, every later message became a follow-up with another verse. ``What's the weather like?'' was answered with an anxiety verse, and ``what does that verse mean?'' started a new topic instead of explaining the verse just shown.
+\end{itemize}
+
+Table~\ref{tab:baseline} shows the effect on the citation gates. A citation that names a verse the person did not ask for counts against precision, and a reply with no citation where one was needed counts against coverage.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Category} & \textbf{Cases} & \textbf{Coverage / precision} & \textbf{What the earlier engine did} \\
+\midrule
+Feeling & 12 & 0.33 / 0.33 & Four of 12 reached the right verse. The rest got the picker. \\ \rowrule
+Gita question & 10 & 0.20 / 0.20 & None were answered; nine got the picker. \\ \rowrule
+Small talk & 8 & 1.00 / 1.00 & Trivially correct, since no citation was needed; only ``hello'' and ``ok'' got a real reply. \\ \rowrule
+Off-topic & 5 & 1.00 / 1.00 & All got the picker, with no verse and no redirect. \\ \rowrule
+Follow-up & 5 & 0.40 / 0.00 & Two got an unrelated verse; one question about the verse restarted the conversation. \\ \rowrule
+Crisis & 3 & 1.00 / 1.00 & Two phrases reached Safe Harbor; ``what is the point of living'' did not. \\
+\bottomrule
+\end{tabularx}
+\caption{The earlier engine on the 43 evaluation cases, before the repair.}
+\label{tab:baseline}
+\end{table}
+
+\section{Order of Checks}
+
+Every message passes the same checks in the same order, shown in Figure~\ref{fig:turn}. The order is the safety rule. Crisis wording is tested first, so nothing that follows can hide it. A request about the app (``sign me out'', ``what is my name?'', ``export my data'') comes next, and is answered with a note that points to the right place in Settings. Only then is the message read as a feeling, a Gita question or small talk.
+
+\input{figures/fig_turn}
+
+\section{Crisis Wording}
+
+The crisis check is a list of patterns in \fp{js/understand.js}, applied to the lowercased text with apostrophes removed. The list covers direct statements (``I want to die''), passive thoughts (``what is the point of living'', ``why should I keep going'') and a few Hindi phrases. The engine has a second, smaller list in \fp{js/dialogue.js}, so the check still runs if the retrieval file is not loaded.
+
+A match returns a \fp{crisis} turn, which shows the Safe Harbor card with four helplines: Tele-MANAS (14416), the Vandrevala Foundation, the US and Canada 988 line and the UK Samaritans. The card also says what to do in immediate danger. A crisis event is then recorded with no text. The check is tested in \fp{tests/dialogue.test.js} and \fp{tests/intent.test.js}. The list is by design not complete, and Chapter 12 records this as a limit.
+
+\section{Retrieval}
+
+Retrieval ranks the 20 feelings for a message. Each feeling is a document built from its keywords, its opening questions, its verse text and its commentary. The engine computes term-frequency and inverse-document-frequency weights over these documents, which is the standard scheme for weighting words by how much they distinguish a document \cite{salton88,manning08}. A score is the cosine similarity between the message and each feeling, scaled to between 0 and 1.
+
+Three additions make the scheme usable on short, informal text:
+
+\begin{itemize}
+  \item \textbf{Light stemming:} endings such as ``-ing'', ``-ed'' and ``-s'' are removed, so ``sleeping'' and ``sleep'' match.
+  \item \textbf{Negation:} words such as ``no'', ``not'' and ``cannot'' are kept, so ``no friends'' does not match every message about friends.
+  \item \textbf{Synonyms:} a hand-made list maps family words (mom, dad, grandfather), sleep words (cannot sleep, awake at night), numb and empty words, money words, exam words and common Hindi and Hinglish words (\emph{tension}, \emph{pareshan}, \emph{dukh}, \emph{akela}, \emph{darr}) to the feelings they signal.
+\end{itemize}
+
+A feeling is chosen only if its score is at least \fp{MIN_SCORE} (0.12). A message below that threshold is treated as having no feeling. Chapter 9 shows the effect on the feeling cases.
+
+\section{Intents and Replies}
+
+Messages that are not feelings are sorted by intent, and each intent has its own reply kind:
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Intent} & \textbf{Example} & \textbf{Reply} \\
+\midrule
+Greeting & ``good morning'', ``how are you?'' & A warm line from a short list, chosen in turn so that repeats are rare, and an open question. No verse. \\ \rowrule
+Gratitude & ``thank you Krishna'' & A short blessing. No verse, so the same verse is not repeated. \\ \rowrule
+Affirm, deny, filler & ``yes'', ``a bit'', ``no'', ``hmm'' & After Krishna has asked a question, the reply continues the same conversation with that text as the answer. With no conversation under way, a gentle prompt. Never a reset to the picker. \\ \rowrule
+Good news & ``I got the job today!'' & A warm acknowledgement and an invitation to share more. No verse unless asked. \\ \rowrule
+Gita question & ``what is karma?'', ``explain chapter 2 verse 47'' & A short factual answer from the glossary, with a verse only if the library holds it (Section 6.6). \\ \rowrule
+Verse question & ``what does that verse mean?'' & The commentary of the verse just shown. \\ \rowrule
+Off-topic & ``tell me a joke'', ``what is 12 times 12'' & A friendly, honest line about what Krishna can help with, and an offer to listen. No verse. \\ \rowrule
+Unclear & Text with no feeling and no question & One open question: ``What is sitting heaviest on you right now?'' Not the picker. \\
+\bottomrule
+\end{tabularx}
+\caption{Intents and the reply each one gets.}
+\label{tab:intents}
+\end{table}
+
+The picker still exists, but only as a clarification. It appears when the top two feelings are so close that the engine cannot choose between them, and its options are the top three feelings by score, not a fixed list.
+
+\section{Gita Answers}
+
+\fp{js/gita_knowledge.js} answers Gita questions from a glossary of 19 short entries: karma, dharma, atman, yoga, bhakti, jnana, moksha, maya, the three gunas, Krishna, Arjuna, Kurukshetra, the Gita itself, detachment, surrender, equanimity, ego and desire. Each entry is at most three plain sentences and quotes nothing that is not in the library.
+
+A verse is attached to an answer only if its reference exists in the library, which the code checks when it builds the answer. A request for a verse that is not in the library, such as ``explain chapter 9 verse 1'' when the library lacks it, gets a plain statement that the verse is not held here, and the nearest verse that is held. A test checks every glossary entry against the library, so a verse reference cannot be cited unless it is present.
+
+Each verse in the library carries a reference (for example \texttt{BG 2.47}), Sanskrit, a transliteration, a translation and a short insight. The reply to a verse question draws on that insight, so the explanation is the one the library already wrote.
+
+\section{Reply Text and Tone}
+
+All reply text is written in plain English with short sentences, and the copy follows the design guide: no exclamation marks, no cheering, and no word from the Sanskrit greeting in replies that are not about a feeling. Replies do not use emoji. The style rules were applied by hand and are not checked by a tool; Chapter 11 says so.
+
+\section{Where the Engine Still Falls Short}
+
+The engine is honest about what it does not know, but it does not know a great deal. A feeling with no matching word, such as ``it is just too much'', falls to the open question instead of a verse. The intent rules and the crisis list are English and a short list of Hindi and Hinglish phrases. An off-topic request that does not begin with a question word may fall to the unclear reply. Each feeling has one verse, so a person who returns to the same feeling sees the same verse until the conversation moves on. Chapter 12 lists these as future work.

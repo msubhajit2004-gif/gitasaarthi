@@ -1,0 +1,34 @@
+\chapter{Repository Map and Directory Structure}
+
+\section{Layout}
+
+The repository has one folder for each kind of part. The table lists what each one holds.
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.376\dimexpr\linewidth-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.624\dimexpr\linewidth-4\tabcolsep\relax}}
+\toprule
+\textbf{path} & \textbf{contents} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\fp{server.py} & the HTTP server, accounts, sessions, limits, encryption of Gemini keys and the admin API \\
+\fp{db_turso.py} & the Turso adapter that looks like \fp{sqlite3} \\
+\fp{api/index.py}, \fp{vercel.json} & the Vercel entry point and its routing and packaging settings \\
+\fp{index.html}, \fp{dashboard.html}, \fp{admin.html}, \fp{login.html} & the pages for the chat, the dashboard, the admin panel and sign-in \\
+\fp{safe-harbor.html}, \fp{privacy.html}, \fp{404.html}, \fp{500.html} & the crisis page, the privacy note and the error pages \\
+\fp{js/} & the engine, the library, Gemini, merge, account, page and effect scripts \\
+\fp{css/} & the stylesheets for the pages \\
+\fp{images/} & the image files that the pages use \\
+\fp{tests/} & the Python and Node test suites, the browser scripts and the evaluation in \fp{tests/eval/} \\
+\fp{scripts/} & copying to Turso, demo data and demo users \\
+\fp{check.py} & the single command that runs every check \\
+\fp{DESIGN.md}, \fp{README.md}, \fp{CLAUDE.md} & the design guide, the readme and the instructions for automated assistants \\
+\bottomrule
+\caption{Layout}\label{tab:appendix-1}\\
+\end{longtable}
+\endgroup
+
+\section{Documentation}
+
+The documents in the repository are the README for running the site, the design guide, and the changelog. The evaluation README in \fp{tests/eval/} gives the commands to reproduce each number in Chapter 9.

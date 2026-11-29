@@ -1,0 +1,72 @@
+\chapter{Gemini Integration}
+
+Gemini is optional. A person may add their own Google Gemini key in Settings, and the chat then uses the model for two things: the two-question phase and the verse-and-practice phase, and short answers to small talk and Gita questions. Everything else stays offline. This chapter explains how the key is kept, how requests reach the model and what happens when the model does not answer.
+
+\section{Why a Proxy}
+
+The browser never calls Google directly. If it did, the key would have to be in the page, where any script or browser extension can read it, and the request would have to pass Google's cross-origin rules. The server instead holds the key and makes the call. The page sends the message to \fp{/api/gemini/generate} and the server returns the text. This keeps the key out of the page, and it gives the server one place to enforce a rate limit and a size limit.
+
+\section{Keeping the Key}
+
+A key is checked with a pattern of 20 to 400 letters, digits, underscores and hyphens before it is accepted. It is encrypted with a key derived from the master key (Section 5.6), using an HMAC-SHA256 counter-mode stream with a separate authentication tag, a scheme that is encrypt-then-MAC. The stored value starts with a version marker so that the scheme can change later. A saved key is never sent back: the settings page shows only its last four characters. Replacing or removing the key is a single request, and removing it also switches Gemini off.
+
+\section{Choosing a Model}
+
+The model is named in the settings and defaults to \texttt{gemini-3-flash-preview}. The choice was made with a real key. In tests, that model answered in about two to three seconds. The older \texttt{gemini-2.5-flash} is retired for new keys, and \texttt{gemini-3.8-flash} and \texttt{gemini-3.5-flash} did not answer within a minute. Anyone who saved one of those three is moved to the default by \fp{normalize_gemini_model}. The list of models a key can use comes from Google, so the page only offers models the key is allowed to call.
+
+\section{Request Shape}
+
+Requests follow the Gemini REST shape: a system instruction, the conversation so far, and a generation configuration. Two details came from testing:
+
+\begin{itemize}
+  \item \textbf{Thinking budget:} Flash models accept a thinking budget. The client sends a budget of zero for models whose name contains \texttt{flash}, which makes the first answer fast. One model in the list (\texttt{gemini-3.5-flash-lite}) rejects a budget of zero with HTTP 400.
+  \item \textbf{Retry on 400:} when the server answers 400 to a request with a thinking configuration, the client sends the same request once more without it, and remembers that the model needs this. The retry is tested in \fp{tests/gemini_retry.test.js}.
+\end{itemize}
+
+The phase requests ask for JSON, and the client checks that the fields the page needs are present (the acknowledgement and two questions for phase one; the synthesis, the verse translation and the practice steps for phase two). A reply that lacks them counts as a failure. Short answers ask for plain text, limited to about 400 output tokens, and are shown with the verse the engine chose, never with a verse the model named. The persona instruction tells the model to answer in three short sentences, to cite a verse only when it is certain of the reference, to give no medical advice and never to claim to be a person.
+
+\section{Limits}
+
+A person may make 30 Gemini calls a minute, enforced in the database with the same counters as sign-in. A request body may be 256 KB, and the upstream call times out after 30 seconds. These limits protect the person's own quota and the server, and they are tested in \fp{tests/test_server.py}.
+
+\section{Circuit Breaker}
+
+Waiting for a failing request on every message makes the conversation feel broken, and an error note on every reply makes it feel out of place. The browser therefore keeps a small circuit breaker (\fp{js/gemini_service.js}), shown in Figure~\ref{fig:breaker}.
+
+\input{figures/fig_breaker}
+
+\begin{itemize}
+  \item After two failures in a row, the breaker opens for five minutes. While it is open, the page does not call Gemini at all and answers from the offline engine straight away.
+  \item When the five minutes end, the breaker is half-open: one more call is tried. A success closes it. A failure opens it again at once.
+  \item A sign-out error (HTTP 401) does not count as a failure, because it means the person is not signed in and the key is not at fault.
+  \item A thrown ``not switched on'' error does not count either, because the person has not asked for Gemini.
+\end{itemize}
+
+The page shows one quiet note per failure period, through \fp{consumeFallbackNotice}, and not one per reply. The note says that Gemini is unavailable and that the reply comes from the offline library. The breaker is tested in \fp{tests/gemini_breaker.test.js} with an injected clock, so the five-minute window is checked without waiting for it.
+
+\section{What a Failure Looks Like to the Person}
+
+The table below lists the outcomes and what is shown in each case.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{What happens} & \textbf{What the person sees} \\
+\midrule
+Gemini answers the feeling flow & Krishna's acknowledgement and questions, or the verse and practice, written for this message. \\ \rowrule
+Key wrong, quota spent, or network down (first failure) & The offline reply for the same turn, with one note that Gemini is unavailable. \\ \rowrule
+Two failures in a row & The same, with no waiting, and no note on later replies for five minutes. \\ \rowrule
+Gemini answers, but with no usable fields & Treated as a failure. The offline reply is shown. \\ \rowrule
+Crisis wording & Safe Harbor, whether or not Gemini is on. Gemini is never asked. \\ \rowrule
+Greeting, thanks or off-topic request & The offline reply. Gemini is asked only for short answers to Gita questions and small talk. \\
+\bottomrule
+\end{tabularx}
+\caption{Outcomes of a Gemini call and what the person sees.}
+\label{tab:gemini-outcomes}
+\end{table}
+
+\section{Limits of This Design}
+
+The server limits what it sends and how often, but it cannot check what the model writes. A model reply can be off-topic, too long, or wrong about a verse. The design answers this by keeping verses out of the model's hands (the verse shown beside a short answer always comes from the library), and by saying in the interface that Gemini wrote the reply. The evaluation in Chapter 9 measures only the offline engine. No measurement of Gemini's reply quality is reported in this project, and Chapter 12 records that gap.

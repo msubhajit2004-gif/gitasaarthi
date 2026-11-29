@@ -1,0 +1,18 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\footnotesize},
+    box/.style={rectangle, rounded corners=3pt, draw=black!70, fill=blue!8, minimum width=3.6cm, minimum height=1.0cm, align=center}]
+  \node[box] (base)   at (0,2.2)  {Base\\what this device last synced};
+  \node[box] (local)  at (0,0)    {Local\\what is on this device now};
+  \node[box] (server) at (0,-2.2) {Server\\what the other device saved};
+  \node[box, fill=green!10, minimum width=3.4cm] (merge) at (6.2,0) {\texttt{merge3}\\per entry};
+  \node[box, fill=green!10] (out) at (11.4,0) {Merged result\\saved with \texttt{base\_rev}};
+  \draw[flow] (base.east) -- (merge.north west);
+  \draw[flow] (local.east) -- (merge.west);
+  \draw[flow] (server.east) -- (merge.south west);
+  \draw[flow] (merge) -- (out);
+  \node[align=left, font=\sffamily\scriptsize] at (6.2,-2.3) {changed on one side only: keep that change\\changed on both: keep the later edit\\deleted on one side, untouched on the other: delete};
+\end{tikzpicture}
+\caption{Three-way merge of one saved item. The server accepts the result only if \texttt{base\_rev} is still its current revision; otherwise it answers 409 and the device merges again.}
+\label{fig:merge}
+\end{figure}

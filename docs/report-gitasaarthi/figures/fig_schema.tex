@@ -1,0 +1,18 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\scriptsize},
+    tbl/.style={rectangle, draw=black!70, fill=blue!6, align=left, inner sep=4pt, minimum width=4.4cm}]
+  \node[tbl] (users) at (0,0) {\bfseries users\\id (key), email (unique)\\name, password\_hash\\role (user or admin)\\created\_at, last\_active\_at};
+  \node[tbl] (sessions) at (6.2,0) {\bfseries sessions\\token\_hash (key)\\user\_id\\created\_at, last\_seen\_at\\expires\_at};
+  \node[tbl] (data) at (12.2,0) {\bfseries user\_data\\user\_id, key (key)\\value (JSON), updated\_at\\rev};
+  \node[tbl] (secrets) at (0,-3.4) {\bfseries user\_secrets\\user\_id, name (key)\\value (encrypted)\\updated\_at};
+  \node[tbl] (events) at (6.2,-3.4) {\bfseries events\\id (key), user\_id\\type, topic, created\_at\\reviewed\_at, reviewed\_by};
+  \node[tbl] (thr) at (12.2,-3.4) {\bfseries throttle\_events\\bucket, key, ts};
+  \draw[flow] (sessions) -- node[lbl, above]{user\_id} (users);
+  \draw[flow] (data.north) -- ++(0,0.9) -| node[lbl, above, pos=0.25]{user\_id} (users.north);
+  \draw[flow] (secrets) -- node[lbl, left]{user\_id} (users);
+  \draw[flow] (events.north west) -- node[lbl, above, sloped]{user\_id} (users.south east);
+\end{tikzpicture}
+\caption{The six tables. The first four hold one person's rows and are removed with the account (\texttt{ON DELETE CASCADE}). \texttt{throttle\_events} holds the counters that limit sign-in and Gemini calls.}
+\label{fig:schema}
+\end{figure}

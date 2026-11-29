@@ -1,0 +1,127 @@
+\chapter{System Architecture}
+
+\section{Components}
+
+Figure~\ref{fig:architecture} shows the parts and how they connect. Table~\ref{tab:components} names the file behind each part and its size at the time of writing, so that a reader can see where the effort went.
+
+\input{figures/fig_architecture}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.7cm}}
+\toprule
+\textbf{Component} & \textbf{What it does} & \textbf{Lines} \\
+\midrule
+\fp{server.py} & The HTTP server: pages, the JSON API, sessions, limits, encryption of Gemini keys, the admin API and the command line (\fp{--make-admin}, \fp{--reset-password}). & 1,688 \\ \rowrule
+\fp{db_turso.py} & A connection class that speaks Turso's HTTP API but looks like \fp{sqlite3}, so \fp{server.py} runs unchanged on either. & 476 \\ \rowrule
+\fp{api/index.py}, \fp{vercel.json} & The Vercel entry point and its routing and settings. & 2 files \\ \rowrule
+\fp{js/app.js} & The chat page: sends each message to the engine, draws every reply, and calls Gemini when it is on. & 1,476 \\ \rowrule
+\fp{js/curated_wisdom.js} & The library: 20 feelings, each with questions, a verse, a diagnosis and a CBT exercise, and 31 daily verses. & 1,184 \\ \rowrule
+\fp{js/dialogue.js}, \fp{js/understand.js}, \fp{js/gita_knowledge.js} & The offline engine: turn order and phases, retrieval and intent rules, and the Gita glossary. & 420, 365, 213 \\ \rowrule
+\fp{js/gemini_service.js} & The browser side of Gemini: requests through the server, model settings and the circuit breaker. & 306 \\ \rowrule
+\fp{js/account.js}, \fp{js/merge.js} & Account settings, saving to the server, and the three-way merge. & 302, 79 \\ \rowrule
+\fp{js/site.js}, \fp{js/plate.js} & The dashboard and the admin page, and the side page that follows the chat. & 300, 417 \\ \rowrule
+\fp{scripts/}, \fp{check.py} & Copy to Turso, demo data, demo users, and one command that runs every check. & 3 files, 1 \\
+\bottomrule
+\end{tabularx}
+\caption{Components and their size.}
+\label{tab:components}
+\end{table}
+
+\section{Data Flow of One Message}
+
+Figure~\ref{fig:dfd0} shows the system as one process with the people and services outside it. Figure~\ref{fig:dfd1} opens it into six sub-processes.
+
+\input{figures/fig_dfd}
+
+Most of what happens to a message happens in the browser. The engine runs there, so the first reply to a message needs no request at all. The server is involved at three points: to check the session when a page loads, to proxy Gemini when the person has switched it on, and to store what the person chose to keep.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Step} & \textbf{Where it runs} & \textbf{What happens} \\
+\midrule
+1 & Server & The page request carries the session cookie. The server checks the session and answers or redirects to sign-in. \\ \rowrule
+2 & Browser & The engine tests the message for crisis wording, then for a request about the app, then reads its intent. \\ \rowrule
+3 & Browser & Retrieval ranks the 20 feelings, and the engine chooses a reply of the right kind. \\ \rowrule
+4 & Server, Google & If Gemini is on and available, and the reply is part of the feeling flow or a short answer, the page asks the server, which asks Gemini with the person's saved key. \\ \rowrule
+5 & Browser & The reply is drawn. If Gemini failed, the offline reply is drawn instead. \\ \rowrule
+6 & Server & The page records a conversation event with a topic label. Journal, mood and practice changes are saved with their revision. \\
+\bottomrule
+\end{tabularx}
+\caption{The path of one message.}
+\label{tab:flow}
+\end{table}
+
+\section{Trust Boundaries and Secrets}
+
+Table~\ref{tab:trust} lists each place where data crosses from one party to another and what protects it. Table~\ref{tab:secrets} lists where each secret lives.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Boundary} & \textbf{Risk} & \textbf{Protection} \\
+\midrule
+Browser to server & A page on another site posts to the API with the person's cookie. & State-changing requests must be JSON and must come from an allowed origin; the cookie is \fp{SameSite=Lax} and \fp{HttpOnly}. \\ \rowrule
+Browser to server & Injected script runs in the page. & A Content Security Policy that allows scripts only from the site; inline scripts were moved into files. \\ \rowrule
+Server to database & A crafted field changes a query. & Every query uses bound parameters; table checks limit the values of \fp{role}, \fp{type} and \fp{key}. \\ \rowrule
+Server to Gemini & A person's key is used by someone else, or one person floods the upstream. & The key is read from encrypted storage per request and never returned; 30 calls per user per minute. \\ \rowrule
+Admin to data & An admin reads what people wrote. & The admin API selects only names, emails, roles, times, topics and streaks. Messages and journals are never queried. \\ \rowrule
+Internet to hosted site & A shared address lets one client lock out everyone. & On Vercel the client address comes from the platform's forwarded header, and IPv6 clients are counted by their /64 block. \\
+\bottomrule
+\end{tabularx}
+\caption{Trust boundaries and what protects them.}
+\label{tab:trust}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Secret} & \textbf{Where it lives} & \textbf{What is stored} \\
+\midrule
+Password & \fp{users.password_hash} & An scrypt hash with its salt; never the password. \\ \rowrule
+Session token & Cookie \fp{gs_session}; \fp{sessions.token_hash} & The browser holds the token; the database holds only its SHA-256 hash. \\ \rowrule
+Gemini key & \fp{user_secrets.value} & Encrypted and authenticated, with a version prefix. \\ \rowrule
+Master key & Environment variable \fp{GITASAARTHI_MASTER_KEY}, or \fp{data/secret.key} on a laptop & 32 random bytes. On Vercel the server refuses to start without it. \\ \rowrule
+Turso token & Vercel environment variable & Read at start; never written to a file in the repository. \\
+\bottomrule
+\end{tabularx}
+\caption{Where each secret lives.}
+\label{tab:secrets}
+\end{table}
+
+\section{One Code Base, Two Hosts}
+
+On a laptop, \fp{python server.py} opens a port and keeps data in a SQLite file under \fp{data/}. On Vercel, a Python function in \fp{api/index.py} imports the same request handler and serves every path, and \fp{db_turso.py} stands in for SQLite. The choice is made by one environment variable, \fp{TURSO_DATABASE_URL}. Two things have to be different when hosted, and both are handled in code: a function instance is short-lived and shares no memory with the next one, so sign-in and Gemini limits are kept in the \fp{throttle_events} table; and the client address is read from a header that the platform sets. Everything else, including the pages and the engine, is identical.
+
+\section{Design Decisions}
+
+Table~\ref{tab:decisions} records the main choices, what was given up, and the evidence behind two of them that were learned the hard way.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Decision} & \textbf{Reason} & \textbf{What was given up} \\
+\midrule
+Standard library only & Nothing to install; one file to read; the same program on any machine. & Features that a framework gives for free had to be written and tested by hand. \\ \rowrule
+Engine in the browser & Replies are instant, work offline and send nothing anywhere. & The whole library is downloaded by every visitor. \\ \rowrule
+Retrieval, not generation, offline & A reply made of stored text cannot invent a verse. & The engine cannot answer outside what the library holds. \\ \rowrule
+Gemini key kept on the server & Page scripts and extensions cannot read it. & Messages sent to Gemini pass through this server. \\ \rowrule
+Topic labels, not transcripts & The operator can count use without reading anything. & No one can review what was actually said. \\ \rowrule
+\fp{routes} in \fp{vercel.json}, not \fp{rewrites} & With rewrites, Vercel's network served the HTML and assets itself, so the sign-in gate and the security headers never ran. Routes send every path to the function. It was found in review and is now pinned by a test and a browser check. & Static files are served by Python and not by the CDN. \\ \rowrule
+Method named \fp{serve_request} & A method called \fp{handle_request} clashed with a method of Vercel's wrapper and caused endless recursion and a 500 on every page. & A test now forbids the name. \\ \rowrule
+Throttles in the database & Function instances share no memory, so an in-memory counter would let an attacker try again after every cold start. & One small write per sign-in attempt. \\
+\bottomrule
+\end{tabularx}
+\caption{Design decisions and their cost.}
+\label{tab:decisions}
+\end{table}

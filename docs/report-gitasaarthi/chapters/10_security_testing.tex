@@ -1,0 +1,71 @@
+\chapter{Security, Testing and Deployment}
+
+This chapter gathers the security controls, the test layers and the release steps in one place, and says for each control which test or check keeps it in force. Chapters 4, 5 and 8 explain the design behind them.
+
+\section{Threats and Controls}
+
+The table lists the threats that were considered for a site that holds personal reflections, with the control for each one and the test that checks it.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+\textbf{Threat} & \textbf{Control} & \textbf{Checked by} \\
+\midrule
+Guessing a password & scrypt hashes; 5 failed sign-ins per account and 30 per address in 15 minutes & \fp{tests/test_server.py} \\ \rowrule
+Stolen session token from the database & Only a SHA-256 hash of the token is stored & \fp{tests/test_server.py} \\ \rowrule
+Session token read by a script & \fp{HttpOnly} cookie; Content Security Policy with \fp{script-src 'self'} & \fp{tests/e2e_smoke.mjs}, \fp{tests/test_server.py} \\ \rowrule
+Cross-site request forging & JSON content type and an allowed \fp{Origin} for every change & \fp{tests/test_server.py} \\ \rowrule
+One person reads another's data & Every data query is scoped to the signed-in user's identifier & \fp{tests/test_server.py} (data routes) \\ \rowrule
+Non-admin reads the admin data & The admin role is checked on every \fp{/api/admin/*} path and on the admin page & \fp{tests/test_server.py} \\ \rowrule
+Admin reads what people wrote & The admin queries select no message or journal column & \fp{tests/test_server.py} \\ \rowrule
+Gemini key exposed & Encrypted at rest; never returned; proxy keeps it off the page & \fp{tests/test_server.py} \\ \rowrule
+Gemini quota drained by one person & 30 calls per user per minute & \fp{tests/test_server.py} \\ \rowrule
+Oversized request exhausts memory & Body limits of 512 KB and 256 KB & \fp{tests/test_server.py} \\ \rowrule
+Injected script in a reply & Replies are drawn as text, not as HTML; the Content Security Policy blocks inline scripts & \fp{tests/a11y_markup.test.js}, \fp{tests/e2e_smoke.mjs} \\ \rowrule
+Clickjacking & \fp{frame-ancestors 'none'} and \fp{X-Frame-Options: DENY} & \fp{tests/test_server.py} \\ \rowrule
+Missed crisis message & Crisis check first on every message, with a fixed Safe Harbor reply & \fp{tests/dialogue.test.js}, \fp{tests/intent.test.js} \\ \rowrule
+Invented verse & Verses come only from the library; the Gita answers check the reference & \fp{tests/gita_knowledge.test.js} \\ \rowrule
+Secret committed to the repository & Keys and tokens in environment variables and encrypted storage only; ignored files listed in \fp{.gitignore} & Review before each release \\ \rowrule
+Hosted site starts without its key & Startup refuses without the required variables & \fp{tests/test_hosted_defaults.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Threats, controls and the checks that keep them in force.}
+\label{tab:threats}
+\end{table}
+
+A few controls are not as strong as the table may suggest. A text reply is drawn as text, but the library itself is trusted content written by the team, and a future change that renders library text as HTML would need a fresh review. The secret check before each release is a review by a person, not a scanner, and no automated secret scanner runs in the project. The limits on sign-in and Gemini are per account and per address, so a distributed attack from many addresses is slowed but not stopped.
+
+\section{Test Layers}
+
+The tests are arranged in layers, from the smallest to the largest, and each layer catches a different kind of fault.
+
+\begin{enumerate}
+  \item \textbf{Unit tests} for single functions: the scrypt helpers, the throttle normalisation, the streak counter, the merge rules, the retrieval ranking and the intent rules.
+  \item \textbf{Contract tests} for the HTTP API and the database adapter, run against a real server thread on a temporary database, and once more against the Turso stub.
+  \item \textbf{Configuration tests} that read the Vercel configuration, the environment example and the packaging rules, so that a hosting setting cannot drift silently.
+  \item \textbf{Browser tests} that drive Chromium through the sign-in gate, the chat, the settings, sign-out and two devices.
+  \item \textbf{Scenario evaluation} of the engine on the 43 cases (Chapter 9).
+\end{enumerate}
+
+\section{Running the Checks}
+
+A developer runs \texttt{python check.py} for the fast checks and \texttt{python check.py --e2e} for the browser scripts as well. The check script stops with a non-zero exit code if any step fails, and prints the step name and the first failure. The browser scripts need Playwright and a Chromium build, which are installed as development dependencies, and they can run against a local server or a public address.
+
+\section{Release Steps}
+
+The release steps used for this project are listed below in order. The project has one operator, so the steps are a checklist and not an automated pipeline.
+
+\begin{enumerate}
+  \item Run \texttt{python check.py --e2e} and read every line of its output.
+  \item Read the diff since the last release for secrets, debugging output and any change to \fp{vercel.json} or the environment example.
+  \item Check that the required environment variables are set in the hosting dashboard for production and preview.
+  \item Push to the main branch, which starts a production build.
+  \item Run the browser smoke test against the public address and check the function logs for errors.
+  \item If a step fails, promote the previous deployment and read the logs before trying again.
+\end{enumerate}
+
+\section{Accessibility and Performance Checks}
+
+An automated accessibility scan of the app pages (axe-core) found five faults on the first pass: a log role on the main element, two labels on elements that do not take them, a duplicated footer and a missing region. All five were fixed, and \fp{tests/a11y_markup.test.js} pins the markup that the fixes rely on. The offline engine answers in a few milliseconds (Chapter 9). Page weight was not measured in this project, and Chapter 12 lists it as outstanding.

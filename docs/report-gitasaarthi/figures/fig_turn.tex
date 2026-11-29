@@ -1,0 +1,22 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 1.3cm]
+  \node[start] (msg) {A person sends a message};
+  \node[decision, below=of msg] (crisis) {Crisis\\wording?};
+  \node[decision, below=of crisis] (aside) {Request about\\the app?};
+  \node[decision, below=of aside] (feel) {Does it name\\a feeling?};
+  \node[proc, below=of feel] (flow) {Feeling flow: two questions, then\\verse and practice, then follow-ups};
+  \node[proc, right=of crisis, fill=red!10] (safe) {Safe Harbor with\\helplines, event saved};
+  \node[proc, right=of aside] (asideans) {Do it, or point to\\Settings};
+  \node[proc, right=of feel] (talk) {Greeting, thanks, Gita answer,\\redirect or one open question};
+  \draw[flow] (msg) -- (crisis);
+  \draw[flow] (crisis) -- node[lbl, right]{no} (aside);
+  \draw[flow] (aside) -- node[lbl, right]{no} (feel);
+  \draw[flow] (feel) -- node[lbl, right]{yes} (flow);
+  \draw[flow] (crisis) -- node[lbl, above]{yes} (safe);
+  \draw[flow] (aside) -- node[lbl, above]{yes} (asideans);
+  \draw[flow] (feel) -- node[lbl, above]{no} (talk);
+\end{tikzpicture}
+\caption{The order of checks for one message in the offline engine. Crisis wording is always tested first, a request about the app comes second, and only then is the message read as a feeling or as something else.}
+\label{fig:turn}
+\end{figure}

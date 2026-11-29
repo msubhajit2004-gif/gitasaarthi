@@ -1,0 +1,36 @@
+\chapter{Conclusion and Future Scope}
+
+\section{Summary of the Project}
+
+GitaSaarthi is a private reflection space with a Bhagavad Gita verse and a short CBT exercise. A person writes what is on their mind, Krishna asks two questions, and the site replies with a verse from its library and an exercise. The server is one Python program that uses only the standard library. The pages are plain HTML, CSS and JavaScript. The conversation works offline. Gemini is an optional add-on, and a failing key is handled without breaking the conversation.
+
+The most important result is a change in how the offline engine behaves. The earlier version sent most messages to a fixed picker of four feelings and gave Gita questions and small talk the same answer. The current version recognises paraphrases and Hindi-English words, answers greetings, thanks and Gita questions, redirects off-topic requests and never cites a verse that is not in the library. On the 43-case evaluation, it passes the three gates that the earlier version failed (Chapter 9).
+
+The system also keeps two devices in step without losing entries, keeps passwords and sessions in line with current practice, and gives an admin counts and a safety review queue without showing what people wrote. It runs on a laptop with SQLite and on Vercel with Turso.
+
+\section{Objectives Traceability}
+
+Table~\ref{tab:traceability} traces each objective from Chapter 1 to where it is implemented and what evidence supports it. The status column is the author's judgement and is limited by the evidence described in Section 12.3.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+\textbf{ID} & \textbf{Implemented in} & \textbf{Evidence} & \textbf{Status} \\
+\midrule
+O1 & \fp{js/dialogue.js}; Chapter 6 & Feeling-flow tests; the feeling cases in Chapter 9 & Met \\ \rowrule
+O2 & \fp{js/understand.js}, \fp{js/gita_knowledge.js}, \fp{js/curated_wisdom.js} & RAGOps gates pass (coverage 1.000, precision 1.000); intent and Gita tests & Met on the scenario; paraphrases beyond the synonym list are not covered \\ \rowrule
+O3 & \fp{js/gemini_service.js}; \fp{server.py} proxy and encryption & Gemini tests; live Gemini calls checked on test accounts earlier in the project & Met for the mechanism; reply quality not measured \\ \rowrule
+O4 & Crisis check in \fp{js/understand.js} and \fp{js/dialogue.js} & Crisis tests and scenario cases & Met for the listed patterns; the list is not complete \\ \rowrule
+O5 & \fp{server.py} accounts, sessions and limits & Server tests; browser smoke test & Met; no password reset by email \\ \rowrule
+O6 & \fp{js/merge.js}; \fp{server.py} revisions & Merge tests; two-device script, nine checks & Met on the final code \\ \rowrule
+O7 & \fp{server.py} admin API; \fp{admin.html} & Server tests checking absence of message fields & Met \\ \rowrule
+O8 & \fp{db_turso.py}, \fp{api/index.py}, \fp{vercel.json}; Chapter 9 & Hosted settings tests; earlier live runs of the smoke and two-device scripts & Met for the earlier release; a live run of the final code is outstanding \\
+\bottomrule
+\end{tabularx}
+\caption{Traceability of the objectives of Chapter 1.}
+\label{tab:traceability}
+\end{table}
+
+\input{chapters/12a_limits_future}

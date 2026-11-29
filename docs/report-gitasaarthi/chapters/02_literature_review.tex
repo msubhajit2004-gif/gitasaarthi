@@ -1,0 +1,52 @@
+\chapter{Literature Review}
+
+\section{Introduction}
+GitaSaarthi sits between several bodies of work: cognitive behavioural therapy and its digital forms, conversational agents for mental health, the limits of large language models, retrieval from a fixed text, crisis handling, and the practical side of keeping personal data safe and in step across devices. This chapter summarises what each of them says that bears on the design, and ends with the gaps that the system tries to fill. Web documentation of the tools used (Vercel, Turso and the Gemini API) is cited where those tools are described in later chapters.
+
+\section{CBT and Digital Mental Health}
+Beck introduced cognitive therapy on the idea that the way a person interprets an event, in thoughts that arrive almost automatically, shapes how they feel about it \cite{beck76}. The exercises in the site follow this idea: a person writes the thought down, looks at the evidence for and against it, and chooses a smaller next step. Hofmann et al.\ reviewed meta-analyses of CBT and reported support for its use across a range of problems, with the strongest evidence for anxiety-related conditions and stress \cite{hofmann12}. Neither work is about a website, and neither claims that a short exercise read on a screen does what a course with a therapist does. Torous et al.\ surveyed apps, social media, chatbots and virtual reality in psychiatry and noted that for many digital tools the evidence is still limited \cite{torous21}. This project takes the cautious reading of both: the site borrows a technique with a good record, offers it as reflection, and does not call it treatment.
+
+\section{Conversational Agents for Mental Health}
+Weizenbaum's ELIZA matched keywords in a typed sentence and answered with a rewritten phrase, in the style of a therapist who mostly reflects the person's words back \cite{weizenbaum66}. He reported that people read understanding into it, which is the risk and the appeal of the whole field. Fitzpatrick, Darcy and Vierhile tested a fully automated CBT chatbot with young adults in a small randomized trial and reported lower depression scores than in a control group that read an e-book \cite{fitzpatrick17}. Abd-Alrazaq et al.\ later reviewed trials of mental health chatbots, assessing both effectiveness and safety, and described the evidence as limited \cite{abdalrazaq20}. Two lessons carry into this project. A scripted agent can help when it stays inside what it can do, and a chatbot that is never evaluated for harm should not be trusted because it sounds kind. Chapter 9 therefore measures the engine against written cases instead of describing it.
+
+\section{Large Language Models and Their Limits}
+A large language model writes fluent text, and fluency is not accuracy. Ji et al.\ surveyed hallucination in text generation, meaning output that is not supported by the source or by fact \cite{ji23}. For this site the risk is concrete: a model may attribute a sentence to a chapter and verse that does not contain it. Gemini is one such model \cite{gemini23}. The design answer is to keep verses out of the model's hands. The offline library holds every verse the site cites, and when Gemini writes a short answer the verse shown beside it still comes from the library (Chapter 7).
+
+\section{Retrieval and Grounding}
+Retrieval-augmented generation pairs a language model with text fetched from a collection, so that answers rest on retrieved passages and not only on what the model remembers \cite{lewis20}. The engine in this project uses the retrieval half without a generator. It indexes the library with term-frequency and inverse-document-frequency weights, the classic scheme of Salton and Buckley \cite{salton88,manning08}, and returns text that people wrote in advance. A reply made only of stored text cannot invent a verse, and that is the property the evaluation in Chapter 9 checks. What the scheme cannot do is understand a phrase it has no words for, so the engine adds a small hand-made synonym list, including Hindi and Hinglish words, and falls back to one open question when nothing matches.
+
+\section{Crisis Handling}
+Miner, Milstein and Hancock tested the voice assistants of 2016 with statements about suicide and abuse and found that their responses were inconsistent and often failed to point to a helpline \cite{miner16}. The lesson for a reflective site is that safety cannot be a feature of one reply path. In GitaSaarthi the crisis check runs first on every message, before any question about the app, any intent rule and any call to Gemini, and its answer is a fixed page that lists helplines, among them India's Tele-MANAS service \cite{telemanas}. The check is a list of patterns for English and a few Hindi phrases, so it will miss other wording. Section 12.3 lists this as a limit.
+
+\section{The Bhagavad Gita as Source Text}
+The Bhagavad Gita is a dialogue of 18 chapters and about 700 verses in which Krishna advises Arjuna, who is unwilling to fight, on duty, action and the mind. Its verses on acting without clinging to the result (2.47) and on steadiness in success and failure (2.48) are the ones people most often quote for stress, and they sit close to the CBT habit of separating effort from outcome. English translations with commentary are widely available \cite{easwaran07}. The library of this project keeps its own short English renderings in \texttt{js/curated\_wisdom.js}. The report does not claim that they follow a particular published translation, and it does not claim to settle questions of interpretation.
+
+\section{Local-First Data and Three-Way Merge}
+Kleppmann et al.\ argued for local-first software, where the copy on a person's own device is primary, work does not stop when the network does, and copies on several devices are brought together afterwards \cite{kleppmann19}. A journal is a good fit: it is mostly written on one device at a time and rarely edited on two at once. The merge used here is a three-way merge, which compares each copy with the last common version and so can tell a deletion from an addition. Khanna, Kunal and Pierce analysed this style of merge for text \cite{khanna07}. Chapter 8 applies it to journal entries, practice days and mood check-ins.
+
+\section{Web Security Baselines}
+The site follows a short list of well-known baselines. Passwords are hashed with scrypt, which is memory-hard so that guessing at scale is costly \cite{rfc7914}. The session token travels in a cookie with the attributes described in RFC 6265 \cite{rfc6265}. A Content Security Policy limits where scripts may load from \cite{csp3}. The OWASP Top Ten is used as a checklist of common faults \cite{owasp21}, and the Web Content Accessibility Guidelines as the target for the pages \cite{wcag22}. Chapters 10 and 11 say where each is enforced.
+
+\section{Tools and Platforms Used}
+The hosted site runs as a Vercel Python function \cite{vercel}. Data is kept in Turso, which serves libSQL over an HTTP API \cite{turso}, and the optional model is reached through the Gemini API \cite{geminiapi}. The documentation of each is the reference for the behaviour that this report relies on.
+
+\section{Summary of Research Gaps}
+Table~\ref{tab:gaps} lists what the cited work leaves open and how this project responds.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Area} & \textbf{What the literature gives} & \textbf{What this project adds} \\
+\midrule
+Digital CBT & Evidence for CBT, and small trials of chatbots that deliver it \cite{hofmann12,fitzpatrick17} & A reflection tool tied to a verse, with no claim of treatment, and a record of what was and was not tested \\ \rowrule
+Chatbot safety & Evidence that crisis handling was inconsistent \cite{miner16}; limited evidence on effectiveness and safety \cite{abdalrazaq20} & A crisis check that runs first on every message and is covered by tests, with Gemini on or off \\ \rowrule
+Model fluency & Hallucination in generated text \cite{ji23} & Verses come only from the library; Gemini writes at most the short answer beside them \\ \rowrule
+Retrieval & Retrieval pairs with generation \cite{lewis20}; TF-IDF weighting \cite{salton88} & Retrieval alone over a curated library, a synonym list for Hindi-English phrases, and a measured baseline and result \\ \rowrule
+Several devices & Local-first design \cite{kleppmann19}; three-way merge \cite{khanna07} & A merge for journal, practice and mood data, with a revision check on the server \\
+\bottomrule
+\end{tabularx}
+\caption{Gaps in the cited work and the response of this project.}
+\label{tab:gaps}
+\end{table}

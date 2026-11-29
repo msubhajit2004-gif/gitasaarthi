@@ -1,0 +1,15 @@
+\phantomsection\addcontentsline{toc}{chapter}{Abstract}
+\begin{center}
+{\Large\textbf{ABSTRACT}}
+\end{center}
+\vspace{1em}
+
+Many people carry a worry for days before they tell anyone, and the tools within reach at that hour are either a blank notes page or a chatbot that answers everything in the same confident voice. GitaSaarthi is a small website for that hour. A person writes what is on their mind, Krishna asks two questions about it, and then offers one verse of the Bhagavad Gita with a short cognitive behavioural therapy (CBT) exercise. It is a space for reflection and is not medical care. The server is one Python program that uses only the standard library, and the pages are plain HTML, CSS and JavaScript. Accounts use scrypt password hashes and cookie sessions. Journals, mood check-ins and practice days are stored per account in SQLite on a laptop or in Turso on Vercel, and message text is never stored.
+
+The conversation runs offline by default. A curated library of 20 feelings and 31 daily verses is searched by a retrieval step that understands paraphrases and Hindi-English words, an intent step separates feelings from greetings, thanks, Gita questions and off-topic requests, and crisis wording shows a Safe Harbor page with helplines before anything else. A user may add a Gemini key, which the server keeps encrypted and uses through a proxy. A circuit breaker stops asking Gemini for five minutes after two failures, so a bad key leaves the conversation intact.
+
+On a scenario of 43 cases scored with the RAGOps evaluator, the earlier engine failed three gates (citation coverage 0.558, citation precision 0.512, lexical groundedness 0.268). The current engine passes all of them (1.000, 1.000 and 0.856), and no reply cites a verse that is missing from the library. The project has 236 Python tests and 110 JavaScript tests, and two browser scripts pass against a local server.
+
+The evaluation scenario was written by the project team and its text metrics measure word overlap, not meaning. There was no user study, a verse that fits a feeling is not therapy, and replies written by Gemini cannot be checked in advance.
+
+\clearpage

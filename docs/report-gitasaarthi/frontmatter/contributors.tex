@@ -1,0 +1,17 @@
+\phantomsection
+\addcontentsline{toc}{chapter}{Project Contributors}
+\begin{center}
+  {\LARGE \textbf{PROJECT CONTRIBUTORS}}\\[0.8cm]
+\end{center}
+
+\noindent\textbf{Implementation and experiments}
+
+\begin{itemize}[leftmargin=*, itemsep=10pt]
+  \item \textbf{Shreyansh Singh (23053347): admin dashboard and database.} Shreyansh built the admin panel (\texttt{admin.html} and the admin code in \texttt{js/site.js}), which shows the overview counts, the per-day and per-topic figures, the searchable user list and the crisis review queue with its mark-reviewed action. He designed the \texttt{events} and \texttt{users} tables and their privacy rule that an event holds only a type, a topic label and times. He wrote the \texttt{/api/admin/} routes in \texttt{server.py} and the tests that check that no message or journal field is ever returned to an admin.
+
+  \item \textbf{Sujay Saha (2305092): RAG and AI chatbot.} Sujay built the retrieval that answers when Gemini is not used: the TF-IDF ranking and synonym list in \texttt{js/understand.js}, the intent rules that separate feelings from greetings, thanks, Gita questions and off-topic requests, and the Gita answers in \texttt{js/gita\_knowledge.js}. He wrote the curated library of feelings and verses in \texttt{js/curated\_wisdom.js} and the Gemini connection in \texttt{js/gemini\_service.js}, including the circuit breaker that stops asking Gemini after repeated failures. He also wrote the 43-case scenario and the RAGOps evaluation in \texttt{tests/eval/}.
+
+  \item \textbf{Subhajit Mondal (2305091): backend and git repository maintenance.} Subhajit maintained the server in \texttt{server.py}, which handles accounts, scrypt password hashing, cookie sessions, request limits and the encryption of saved Gemini keys. He wrote the Turso database adapter in \texttt{db\_turso.py} and the Vercel entry point and routing in \texttt{api/index.py} and \texttt{vercel.json}. He kept the git repository, its history and its branches, and he wrote the check script \texttt{check.py} that runs every test, so that each release could be verified with one command.
+
+  \item \textbf{Soumyadip Giri (2305089): frontend and UI/UX.} Soumyadip built the pages a person sees: the sign-in page, the chat in \texttt{index.html} and \texttt{js/app.js}, the dashboard with its streak and mood chart, the Safe Harbor and privacy pages, and the stylesheets in \texttt{css/}. He applied the design guide for the palette, type and spacing, and he fixed the accessibility faults that an automated scan found on the app pages.\end{itemize}
+\clearpage

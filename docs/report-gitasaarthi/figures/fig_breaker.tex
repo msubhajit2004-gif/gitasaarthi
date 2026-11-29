@@ -1,0 +1,14 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=1.6cm and 2.4cm]
+  \node[start, minimum width=3.4cm] (closed) {Closed\\Gemini is asked};
+  \node[proc, minimum width=3.4cm, right=of closed, fill=red!10] (open) {Open\\offline for 5 minutes};
+  \node[proc, minimum width=3.4cm, right=of open, fill=yellow!12] (half) {Half open\\one more try};
+  \draw[flow] (closed) -- node[lbl, above]{2 failures in a row} (open);
+  \draw[flow] (open) -- node[lbl, above]{5 minutes pass} (half);
+  \draw[flow] (half.south) -- ++(0,-0.9) -| node[lbl, below, pos=0.25]{one failure} (open.south);
+  \draw[flow] (half.north) -- ++(0,0.9) -| node[lbl, above, pos=0.25]{one success} (closed.north);
+\end{tikzpicture}
+\caption{States of the Gemini circuit breaker in \texttt{js/gemini\_service.js}. While it is open, the page answers from the offline library without waiting for a request that is likely to fail.}
+\label{fig:breaker}
+\end{figure}

@@ -1,0 +1,78 @@
+\chapter{Sync, Admin Panel and Deployment}
+
+This chapter covers three parts that run around the conversation: keeping an account's data in step across devices, the admin panel that the operator uses, and the move from a laptop to a hosted site on Vercel with a Turso database.
+
+\section{Two Devices, One Account}
+
+A person may use the site on a phone and a laptop. Each device keeps the data it last synced with the server, and each save is checked so that one device cannot silently overwrite the other. The data is kept in four saved items per account: the journal, the mood check-ins, the practice days and the last topic (the \fp{user_data} keys).
+
+\textbf{Revision numbers.} The server keeps a revision counter for each item in the \fp{rev} column. A save from the browser sends the revision it last saw as \fp{base_rev}. If that revision is still the current one, the save is accepted and the counter goes up. If it is not, the server answers 409 with the current value and revision, and the device merges and saves again. A save from an older client that sends no \fp{base_rev} is still accepted, and it is counted.
+
+\textbf{Three-way merge.} The browser merges one item at a time in \fp{js/merge.js}, comparing three versions: the base (what this device last synced), the local copy (what is on the device now), and the server copy (what the other device saved). Figure~\ref{fig:merge} shows the rule. A change on one side only is kept. Changes on both sides are resolved by the later edit, which is read from an \fp{updatedAt} stamp on each entry. A deletion on one side and no change on the other is a deletion. Journal entries have an identifier, so an entry added on one device appears on the other, and an entry deleted on one device stays deleted even if the other device still shows it.
+
+\input{figures/fig_merge}
+
+\textbf{A device that was offline.} A save that cannot reach the server is kept in a local queue and sent when the connection returns. The queue is checked on the next sync, so an edit made offline is not lost and is not sent twice. The end-to-end script \fp{tests/e2e_two_devices.mjs} runs two browser contexts on one account and checks nine things: that both devices' new entries survive, that a stale device does not bring back a deletion, that an edit and a delete on different devices settle without losing the other entries, that practice days and mood check-ins from both devices are kept, that the second device updates without a reload, and that no change is left queued. All nine passed on the final code (Chapter 9).
+
+\section{The Admin Panel}
+
+An admin is an account with the \fp{admin} role, which the operator sets with \texttt{python server.py --make-admin} (the hosted version uses the same command against the hosted database). The admin page is served only to that role, and every admin endpoint checks the role again on the server.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Panel part} & \textbf{What it shows, and what it does not} \\
+\midrule
+Overview & People, new this week, people active this week, conversations this week and last, crisis alerts this week and last, and the number still unreviewed. \\ \rowrule
+Activity & Conversations per day for the last 28 days, and the feelings chosen most often. \\ \rowrule
+Users & Name, email, role, join date, last active time and streak, with search by name or email. \\ \rowrule
+Safety review & Each crisis alert with the person's name and time, with a button to mark it reviewed. The unreviewed alerts are listed first. \\ \rowrule
+Not shown & Message text, journal entries, mood notes or anything a person wrote. The queries never select those columns. \\
+\bottomrule
+\end{tabularx}
+\caption{What the admin panel shows.}
+\label{tab:admin}
+\end{table}
+
+The counts come from the \fp{events} table, which records only a type, a topic label and times (Section 5.2). The user list is built from the \fp{users} table and the streak of each person, which is worked out from the dates of their practice days and not from anything written. Because of this design, an admin can see that a person was in distress and when, and can follow up outside the site, but cannot read what was said.
+
+\section{Moving to Hosted Infrastructure}
+
+The site was first written for a laptop and then moved to Vercel with Turso. The move needed four changes, and each one is covered by a test.
+
+\begin{enumerate}
+  \item \textbf{An entry point for Vercel.} The file \fp{api/index.py} imports the same request handler that \fp{server.py} uses. The Vercel configuration routes every path to that file.
+  \item \textbf{A database adapter.} \fp{db_turso.py} (Section 5.5) replaces SQLite when \fp{TURSO_DATABASE_URL} is set.
+  \item \textbf{State that outlives a request.} Limits and sessions are kept in the database, because a function instance may be replaced at any time (Section 4.6).
+  \item \textbf{Copying accounts.} \fp{scripts/copy_to_turso.py} copies the laptop's accounts to Turso. It reads the old master key to decrypt saved Gemini keys and encrypts them again under the hosted key. It supports a dry run that counts rows and writes nothing, and it keeps a ledger of what was copied, so running it again adds only new rows.
+\end{enumerate}
+
+\subsection{Routing}
+
+The Vercel configuration uses \fp{routes}. An earlier version used \fp{rewrites}. With rewrites, Vercel's network served the HTML and the static files itself, so the sign-in gate and the Content Security Policy in the Python handler never ran for those files. The review that found this also showed that the function's own pages were gated correctly, which made the gap easy to miss. \fp{tests/test_hosted_defaults.py} now checks that the configuration uses \fp{routes} and not \fp{rewrites}, and the browser smoke test checks that a signed-out visitor is sent to sign-in for every page.
+
+\subsection{Failures Met on the Way}
+
+Three failures are worth recording because each one would recur without a test.
+
+\begin{itemize}
+  \item \textbf{Endless recursion.} A method named \fp{handle_request} on the handler class collided with a method of the same name in Vercel's wrapper. Every request then called itself until the function failed with a 500. The method was renamed \fp{serve_request}, and the test suite checks that the old name is absent.
+  \item \textbf{Lost limits.} An in-memory counter for sign-in attempts was reset whenever a new function instance started, so an attacker could try again after each cold start. The counters moved to the database.
+  \item \textbf{A shared address.} Behind Vercel every client appears to come from the same forwarded address when read naively. One client could then lock out everyone else. The client address is now read from the platform's header, and IPv6 clients are grouped by their /64 block.
+\end{itemize}
+
+\subsection{Startup Checks}
+
+The hosted server refuses to start unless the master key, the Turso address and token and the public origin are set. A missing or malformed key stops the server with a message that says how to create one, and it never generates a key on Vercel, because a key created there would be lost with the instance.
+
+\section{Operating the Hosted Site}
+
+Deployment is one push to the repository's main branch, which Vercel builds and publishes as production. Preview deployments are created for other branches. Before a production push the operator runs \texttt{python check.py --e2e}, which runs every local check and then the browser scripts against a local server. After a push, the same browser smoke test can be run against the public address with the \fp{BASE_URL} setting, so that the live site is checked with the same steps as the local one. The operator watches the function logs for errors after each release. The Hobby plan keeps logs for a short period, so an error should be read on the day it happens.
+
+A release is rolled back by promoting the previous deployment in the Vercel dashboard. The database is not rolled back with the code, so a change to the schema has to be written so that the previous code can still run against it. The schema changes so far were additive (a new table or a new column with a default), which allows this.
+
+\section{What Was Not Built}
+
+The site does not send email, has no password reset, and has no push notifications. A forgotten password can be reset only by an operator with the command-line tool. These are listed as future work in Chapter 12.

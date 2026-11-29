@@ -1,0 +1,123 @@
+\chapter{System Requirements Specification}
+
+\section{Introduction and Purpose}
+
+This chapter states what GitaSaarthi has to do and under which conditions. It serves two readers. The examiner can use it to see what was promised and where each promise is checked. A later maintainer can use it to decide whether a change breaks something that was meant to stay.
+
+The requirements were written down as the site grew, and each one is checked by an automated test or by a recorded run. Functional requirements carry the prefix FR and non-functional ones the prefix NFR. The tables name the file that implements each requirement and the test that checks it, so every row can be followed into the repository. Three terms are used in the tables.
+
+\begin{itemize}
+  \item \textbf{Turn:} one message from the person and the engine's reply to it.
+  \item \textbf{Feeling:} one of the 20 topics in the library, such as anxiety, grief or burnout. Each has a verse and a CBT exercise.
+  \item \textbf{Safe Harbor:} the page and chat message that list helplines when crisis wording is detected.
+\end{itemize}
+
+\section{Target Audience and User Roles}
+
+Three kinds of people deal with the system. They can be the same person in a small team, but the work they do with it is different.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Role} & \textbf{What the person does with the system} & \textbf{Evidence in the repository} \\
+\midrule
+Person & Signs up, talks to Krishna about a feeling, reads the verse and does the exercise, keeps a journal, checks in their mood and reads their streak. May add a Gemini key. Can rename the account, change the password, sign out of other devices or delete the account. & \fp{index.html}, \fp{dashboard.html}, \fp{js/app.js}, \fp{js/account.js} \\ \rowrule
+Admin & Opens the admin page to see counts of people and conversations, searches the user list and works through the crisis review queue. Sees names, emails and topics, and never a message or a journal. & \fp{admin.html}, \fp{js/site.js}, \fp{/api/admin/*} in \fp{server.py} \\ \rowrule
+Operator & Starts the server or deploys it to Vercel, keeps the secrets, makes the first admin with a command, and copies accounts to Turso when moving from a laptop. & \fp{README.md}, \fp{vercel.json}, \fp{scripts/copy_to_turso.py} \\
+\bottomrule
+\end{tabularx}
+\caption{User roles and their use of the system.}
+\label{tab:roles}
+\end{table}
+
+\section{Functional Requirements}
+
+Tables~\ref{tab:fr1} and~\ref{tab:fr2} list the functional requirements. Test files that end in \fp{.py} are Python \fp{unittest} suites, those that end in \fp{.test.js} run with Node, and \fp{.mjs} files drive a real browser.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Implemented in} & \textbf{Tested by} \\
+\midrule
+FR-01 & A person can sign up with a name, an email and a password. An email is unique whatever its letter case. The password is stored only as a scrypt hash. & \fp{server.py}: \fp{api_signup}, \fp{hash_password} & \fp{tests/test_server.py} \\ \rowrule
+FR-02 & A person can sign in and out. Five failed sign-ins for one account in 15 minutes, or 30 from one address, are refused. The session lives in an HttpOnly cookie and ends after 7 idle days or 30 days in all. & \fp{server.py}: \fp{api_login}, \fp{api_logout} & \fp{tests/test_server.py}; \fp{tests/e2e_smoke.mjs} \\ \rowrule
+FR-03 & The sign-in, Safe Harbor and privacy pages are public. The chat and dashboard need a session. The admin page needs the admin role. & \fp{server.py}: \fp{handle_page} & \fp{tests/e2e_smoke.mjs} (sign-in gate) \\ \rowrule
+FR-04 & A message about a feeling leads to an acknowledgement and two questions, then a verse with its meaning and one CBT exercise, then follow-ups one step at a time. & \fp{js/dialogue.js} & \fp{tests/dialogue.test.js} \\ \rowrule
+FR-05 & A feeling is recognised from paraphrases and from common Hindi and Hinglish words, not only exact keywords. A text that names no feeling is not forced into one. & \fp{js/understand.js}: \fp{rank}, \fp{SYNONYMS} & \fp{tests/understand.test.js} \\ \rowrule
+FR-06 & Greetings, thanks, yes and no, good news, Gita questions and off-topic requests each get a fitting reply. An off-topic reply carries no verse. & \fp{js/understand.js}: \fp{intent}; \fp{js/dialogue.js} & \fp{tests/intent.test.js} \\ \rowrule
+FR-07 & A Gita answer cites a verse only if it exists in the library. A request for a verse that is missing is answered with a plain statement and the nearest verse that is present. & \fp{js/gita_knowledge.js} & \fp{tests/gita_knowledge.test.js} \\ \rowrule
+FR-08 & Crisis wording shows Safe Harbor before anything else, with Gemini on or off, and records a \fp{crisis_shown} event. & \fp{js/understand.js}: \fp{isCrisis}; \fp{js/dialogue.js}; \fp{js/app.js} & \fp{tests/dialogue.test.js}; \fp{tests/intent.test.js} \\
+\bottomrule
+\end{tabularx}
+\caption{Functional requirements FR-01 to FR-08.}
+\label{tab:fr1}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Implemented in} & \textbf{Tested by} \\
+\midrule
+FR-09 & Journal entries, mood check-ins, practice days and the last topic are saved per account. The dashboard shows the streak, a mood chart and a check-in. & \fp{server.py}: \fp{api_put_data}, \fp{practice_streak}; \fp{js/site.js} & \fp{tests/test_server.py}; \fp{tests/test_followups.py} \\ \rowrule
+FR-10 & A person can save a Gemini key, test it, list the models it can use and switch Gemini on. The key is encrypted at rest and is never sent back to the browser. A user may make at most 30 Gemini calls a minute. & \fp{server.py}: \fp{api_gemini_settings}, \fp{api_gemini_generate} & \fp{tests/test_server.py}; \fp{tests/gemini_defaults.test.js} \\ \rowrule
+FR-11 & After two failed Gemini calls in a row, the page stops asking for five minutes and answers offline. It shows one note per failure period, not one per reply. & \fp{js/gemini_service.js}: \fp{isAvailable}, \fp{consumeFallbackNotice} & \fp{tests/gemini_breaker.test.js}; \fp{tests/gemini_retry.test.js} \\ \rowrule
+FR-12 & Two devices on one account keep both devices' entries. A deletion on one device is not undone by the other. A stale save is answered with 409. & \fp{js/merge.js}; \fp{server.py}: \fp{rev} column & \fp{tests/merge.test.js}; \fp{tests/test_data_revisions.py}; \fp{tests/e2e_two_devices.mjs} \\ \rowrule
+FR-13 & An admin sees counts for the week, conversations per day, topics, a searchable user list and a queue of crisis alerts that can be marked reviewed. & \fp{server.py}: \fp{api_admin}; \fp{js/site.js} & \fp{tests/test_server.py}; \fp{tests/admin_link.test.js} \\ \rowrule
+FR-14 & A person can rename the account, change the password, sign out of other devices and delete the account after giving the password. & \fp{server.py}: \fp{api_rename_me}, \fp{api_change_password}, \fp{api_revoke_sessions}, \fp{api_delete_me} & \fp{tests/test_server.py}; \fp{tests/e2e_smoke.mjs} \\ \rowrule
+FR-15 & The same code runs on a laptop with SQLite and on Vercel with Turso, chosen by an environment variable. & \fp{db_turso.py}; \fp{api/index.py}; \fp{vercel.json} & \fp{tests/test_turso_adapter.py}; \fp{tests/test_hosted_defaults.py} \\ \rowrule
+FR-16 & Accounts made on a laptop can be copied to Turso, with Gemini keys re-encrypted under the hosted master key, and the copy can be repeated safely. & \fp{scripts/copy_to_turso.py} & \fp{tests/test_copy.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Functional requirements FR-09 to FR-16.}
+\label{tab:fr2}
+\end{table}
+
+\section{Non-Functional Requirements}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{How it is met and checked} \\
+\midrule
+NFR-01 & \textbf{Privacy.} Message text is never stored. An event holds only its type (\fp{conversation} or \fp{crisis_shown}), a topic label that matches \fp{[a-z_]\{1,40\}}, and times. & The \fp{events} table has no text column and a CHECK on the type (Figure~\ref{fig:schema}); the admin API returns no message field. \\ \rowrule
+NFR-02 & \textbf{Security headers.} Every response sets a Content Security Policy that allows scripts only from the site itself, forbids framing, and sets \fp{nosniff} and a same-origin referrer policy. & \fp{server.py} constant \fp{CSP}; checked in \fp{tests/e2e_smoke.mjs}. \\ \rowrule
+NFR-03 & \textbf{No dependencies.} The server runs on the Python standard library alone. & \fp{server.py} and \fp{db_turso.py} import only standard modules; Python 3.8 or newer. \\ \rowrule
+NFR-04 & \textbf{Accessibility.} Pages follow WCAG~2.2 practice: landmarks, labels, keyboard focus. & An automated axe check of the app pages found five faults, all fixed, and \fp{tests/a11y_markup.test.js} pins the markup. \\ \rowrule
+NFR-05 & \textbf{Bounded requests.} A request body larger than 512 KB (256 KB for Gemini) is refused with 413 and the connection stays usable. & \fp{MAX_BODY}, \fp{GEMINI_MAX_BODY}; \fp{tests/test_server.py}. \\ \rowrule
+NFR-06 & \textbf{Safe hosting defaults.} On Vercel the server refuses to start without its master key, database address and token, and public address, and marks the cookie Secure. & \fp{tests/test_hosted_defaults.py}. \\ \rowrule
+NFR-07 & \textbf{Speed offline.} The offline engine must answer without a network request. & Average reply time over the 43 evaluation cases was 1.65 ms (Chapter 9). \\
+\bottomrule
+\end{tabularx}
+\caption{Non-functional requirements NFR-01 to NFR-07.}
+\label{tab:nfr}
+\end{table}
+
+\section{Use Cases}
+
+Table~\ref{tab:uc} follows five typical uses from the trigger to the result.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Actor and trigger} & \textbf{Main steps} & \textbf{Result} \\
+\midrule
+UC-1 & Person writes ``I cannot sleep, I keep thinking about my exam'' & The crisis check finds nothing; the message is not a request about the app; retrieval ranks the feelings and the top one is clear. Krishna acknowledges and asks two questions. After the answers, a verse and one exercise are shown. & One conversation event with the topic label; no text is saved. \\ \rowrule
+UC-2 & Person with a wrong Gemini key writes a message & The page asks Gemini, the call fails twice, the breaker opens and the reply comes from the offline engine. One note says Gemini is unavailable. & Later replies are instant and carry no note for five minutes. \\ \rowrule
+UC-3 & Person writes that they do not see the point of living & The crisis check matches before any other rule and before Gemini. Safe Harbor shows helplines and an Open Safe Harbor button. & A \fp{crisis_shown} event, visible to an admin as an unreviewed alert. \\ \rowrule
+UC-4 & Person writes a journal entry on a phone and another on a laptop & Each device keeps its last synced copy. Each save sends \fp{base_rev}. The second save gets 409, merges the two lists and saves again. & Both entries are kept on both devices. \\ \rowrule
+UC-5 & Admin opens the review queue & The queue lists crisis alerts with the person's name and time. The admin follows up outside the site and presses Mark reviewed. & The alert moves out of the unreviewed count and records the admin. \\
+\bottomrule
+\end{tabularx}
+\caption{Use cases.}
+\label{tab:uc}
+\end{table}

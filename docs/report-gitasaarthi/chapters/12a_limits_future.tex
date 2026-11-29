@@ -1,0 +1,36 @@
+\section{Limitations}
+
+\subsection{What the Results Do Not Show}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{No user study.} Nobody was asked whether a reply helped. The evaluation measures citations and wording, not benefit.
+  \item \textbf{A team-written scenario.} The 43 cases were written by the author who also wrote the engine. A different author might score differently.
+  \item \textbf{Retrieval recall did not move} (0.465 for both engines), and no cause has been established.
+  \item \textbf{Gemini replies were not measured.} The offline engine was evaluated. Replies from Gemini are shown with the same verses and the same safety rules, but their quality is not reported.
+  \item \textbf{Crisis wording is a list.} It covers the English and Hindi phrases that were written down. A message that says the same thing in other words may not be caught, and this is the most important limit of the project.
+  \item \textbf{One verse per feeling.} A person who returns to a feeling sees the same verse until the conversation moves on.
+\end{itemize}
+
+\subsection{Operational Limits}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Hosting is free-tier.} Vercel Hobby is for non-commercial use, and Turso's free plan has quotas that have not been reached under load. No load test has been run.
+  \item \textbf{Logs are short-lived} on the Hobby plan, so an error must be read soon after it happens.
+  \item \textbf{No password reset by email.} An operator resets a password with the command-line tool.
+  \item \textbf{Page weight and performance} were not measured on real devices.
+  \item \textbf{Mostly English.} The copy, the intent rules and the crisis list cover English first, with a short list of Hindi and Hinglish phrases.
+  \item \textbf{A live run of the final code} on the public site is still outstanding. The earlier live runs of the smoke and two-device scripts were made before the final conversation changes.
+\end{itemize}
+
+\section{Future Work}
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{Clinical review.} Have a clinical psychologist review the exercises, the verse selections and the Safe Harbor copy before wider use, and record the review.
+  \item \textbf{A larger crisis check.} Test the list against a larger set of phrasings from people who work in crisis support, and measure how many are caught.
+  \item \textbf{A user study} with a fixed questionnaire, measuring how people feel after a conversation, with a comparison to a plain journal.
+  \item \textbf{Gemini evaluation.} Score Gemini's replies on a held-out set of cases with the same gates, and track the citation and groundedness results over time.
+  \item \textbf{More feelings and verses,} written with the same review, and a fuller Gita glossary.
+  \item \textbf{Account recovery} by email, with rate limits and a confirmation step.
+  \item \textbf{Accessibility audit by people} who use screen readers, with the findings recorded.
+  \item \textbf{Languages.} Add Hindi as a full interface language, with its own intent rules and crisis list.
+\end{itemize}

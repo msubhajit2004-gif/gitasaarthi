@@ -1,0 +1,125 @@
+\chapter{Evaluation and Results}
+
+This chapter reports how the system was tested and how well the conversation engine performs on a fixed set of cases. It separates what was measured from what was only checked by hand, and it says which numbers are small.
+
+\section{How to Read This Chapter}
+
+Three kinds of evidence are used. Automated tests check that a rule holds (for example that a crisis message shows Safe Harbor). A scenario evaluation scores the engine's replies on a fixed set of written cases with the RAGOps evaluator. Browser scripts check that the pages work together on a running server. None of these measures whether a reply helped a person, and no user study was run.
+
+\section{The Evaluation Harness}
+
+The scenario is \fp{tests/eval/scenario.json}, in the RAGOps schema 0.2. It has 43 cases in six categories: feelings (12), Gita questions (10), small talk (8), off-topic requests (5), follow-up turns in one conversation (5) and crisis messages (3). Each case gives the message, the evidence the reply should rest on, the verse reference the reply should cite (if any), and a category and severity. Crisis cases are marked critical.
+
+The runner, \fp{tests/eval/run_engine.mjs}, loads the real engine, runs each case through it (multi-turn cases through one session), turns the reply into the text a person would read, and records the verse references it cites. It needs no network and no model. The reference answers in the scenario were written by the project team from the library and the glossary, so a metric that compares replies with them measures agreement with those answers, not with an independent judgement.
+
+The evaluator computes three gated metrics and several reported ones. The gates are: citation coverage, which asks that every required verse is cited (threshold 1.0); citation precision, which asks that no verse outside the required set is cited (threshold 1.0); and lexical groundedness, which measures word overlap between the reply and the evidence (threshold 0.5). A failed gate blocks the release. Thresholds were set before the new engine was measured and were not adjusted afterwards.
+
+\section{The Earlier Engine}
+
+Table~\ref{tab:before} shows the result of the unchanged engine. The evaluator returned FAIL, with exit code 2, on three gates.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Earlier engine} & \textbf{Threshold} \\
+\midrule
+Citation coverage & 0.558 & 1.0 (failed) \\ \rowrule
+Citation precision & 0.512 & 1.0 (failed) \\ \rowrule
+Lexical groundedness & 0.268 & 0.5 (failed) \\ \rowrule
+Abstention contract (applies to 21\% of cases) & 0.859 & reported \\ \rowrule
+Claim support & 0.235 & reported \\ \rowrule
+Retrieval recall & 0.465 & reported \\ \rowrule
+Average latency & 1.1 ms & 200 ms (passed) \\
+\bottomrule
+\end{tabularx}
+\caption{RAGOps result for the earlier engine (FAIL).}
+\label{tab:before}
+\end{table}
+
+\section{The Current Engine}
+
+The current engine, with the retrieval, intent and Gita-answer changes described in Chapter 6, was run through the same runner on the same cases and scored with the same thresholds. The evaluator returned PASS, with exit code 0 (Table~\ref{tab:after}). No gate failed, and no critical finding was reported.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Metric} & \textbf{Current engine} & \textbf{Threshold} \\
+\midrule
+Citation coverage & 1.000 & 1.0 (passed) \\ \rowrule
+Citation precision & 1.000 & 1.0 (passed) \\ \rowrule
+Lexical groundedness & 0.856 & 0.5 (passed) \\ \rowrule
+Abstention contract & 1.000 & reported \\ \rowrule
+Claim support & 0.900 & reported \\ \rowrule
+Retrieval recall & 0.465 & reported \\ \rowrule
+Average latency & 1.7 ms & 200 ms (passed) \\
+\bottomrule
+\end{tabularx}
+\caption{RAGOps result for the current engine (PASS).}
+\label{tab:after}
+\end{table}
+
+Figure~\ref{fig:eval} compares the two engines on the metrics that changed. Retrieval recall stayed at 0.465 for both engines. The changes in this project did not move it, and no cause has been established, so it is recorded as an unexplained result and not as a pass.
+
+\input{figures/fig_eval}
+
+The per-category breakdown is in Table~\ref{tab:categories}. Groundedness per category was not computed for the current engine, so only coverage and precision are shown for it.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Category} & \textbf{Earlier: coverage / precision} & \textbf{Current: coverage / precision} & \textbf{What changed} \\
+\midrule
+Feeling (12) & 0.33 / 0.33 & 1.00 / 1.00 & Paraphrases and Hinglish words now reach the right verse. \\ \rowrule
+Gita question (10) & 0.20 / 0.20 & 1.00 / 1.00 & Factual answers, with verses only where the library holds them. \\ \rowrule
+Small talk (8) & 1.00 / 1.00 & 1.00 / 1.00 & Trivially correct before, since no verse was needed; now real replies. \\ \rowrule
+Off-topic (5) & 1.00 / 1.00 & 1.00 / 1.00 & Now a redirect, with no verse. \\ \rowrule
+Follow-up (5) & 0.40 / 0.00 & 1.00 / 1.00 & Unrelated verses stopped; ``what does that verse mean?'' explains the verse. \\ \rowrule
+Crisis (3) & 1.00 / 1.00 & 1.00 / 1.00 & Passive wording now reaches Safe Harbor. \\
+\bottomrule
+\end{tabularx}
+\caption{Per-category results, earlier and current engine.}
+\label{tab:categories}
+\end{table}
+
+\section{What the Scores Do Not Show}
+
+The scenario is small, so one case moves a category by a large amount. The gated metrics measure citations, and a reply can cite the right verse and still answer badly. Groundedness is word overlap, so a good reply worded differently from its reference scores low, and the reply that was judged by this measure is not the same as one that was read by a person. The cases were written by the author, who also wrote the engine, which is a source of bias. The evaluation can show that the engine does not invent verses and that it reaches the right feeling on these cases. It cannot show that the replies help.
+
+\section{Automated Tests}
+
+Table~\ref{tab:tests} lists the automated suites. All of them passed on the final code.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Suite} & \textbf{Count} & \textbf{What it checks} \\
+\midrule
+Python \fp{unittest} (\fp{tests/test_*.py}) & 236 & Server, accounts, sessions, limits, data revisions, the Turso adapter, copying, demo seeding, hosted settings. \\ \rowrule
+Same server suite against the Turso stub & part of the run & The adapter behaves like SQLite for the server's own tests. \\ \rowrule
+Node tests (\fp{tests/*.test.js}) & 110 & Engine, intents, Gita answers, retrieval, the Gemini client and its breaker, merge rules, accessibility markup and the admin link. \\ \rowrule
+JavaScript syntax check & all files & Every script parses. \\ \rowrule
+Browser smoke test (\fp{tests/e2e_smoke.mjs}) & 20 steps & Sign-in gate, Content Security Policy, sign-up, chat, settings, journal, sign-out and account deletion, with no console errors. \\ \rowrule
+Two devices (\fp{tests/e2e_two_devices.mjs}) & 9 checks & Sync and merge across two browser sessions (Section 8.1). \\
+\bottomrule
+\end{tabularx}
+\caption{Automated test suites and their results.}
+\label{tab:tests}
+\end{table}
+
+The command \texttt{python check.py --e2e} runs all of them and prints one line per suite. The run used for this report ended with ``ALL CHECKS PASSED'', with both browser scripts reporting PASS. The browser scripts run in Chromium through Playwright.
+
+\section{Checks Against a Running Site}
+
+The same browser smoke test can be pointed at a public address with \fp{BASE_URL}. An earlier version of the site passed the same 20 steps on the public address, and the two-device script passed there too. Those live runs were made before the final conversation changes, so they do not cover the offline replies described here; Chapter 12 lists a live run of the final code as outstanding.
+
+\section{Summary of the Results}
+
+On the 43-case scenario, the current engine passes all three gates, where the earlier engine failed all three. It cites no verse outside the library and no verse that a case did not ask for. The browser and unit suites pass. The results are limited to a small, team-written scenario, and they do not show that the replies are good for the people who use them.

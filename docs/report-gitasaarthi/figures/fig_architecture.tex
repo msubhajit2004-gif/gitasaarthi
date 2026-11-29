@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\footnotesize},
+    box/.style={rectangle, rounded corners=3pt, draw=black!70, fill=blue!8, minimum width=3.6cm, minimum height=1.2cm, align=center},
+    gbox/.style={box, fill=green!10}, rbox/.style={box, fill=orange!12}]
+  \node[gbox] (browser) at (0,0)    {Browser\\pages, scripts and\\the offline engine};
+  \node[box]  (server)  at (5.6,0)  {\texttt{server.py}\\pages and \texttt{/api}};
+  \node[box]  (db)      at (11.2,0) {Database\\SQLite or Turso};
+  \node[box]  (vercel)  at (5.6,2.7) {Vercel function\\\texttt{api/index.py}};
+  \node[rbox] (gemini)  at (5.6,-2.8) {Google Gemini\\optional, one key per user};
+  \node[box]  (admin)   at (0,-2.8) {Admin page\\\texttt{admin.html}};
+  \draw[flow] (browser) -- node[lbl, above]{HTTPS, JSON} (server);
+  \draw[flow] (server) -- node[lbl, above]{SQL} (db);
+  \draw[flow] (server) -- node[lbl, right]{proxy, key stays here} (gemini);
+  \draw[flow, dashed] (vercel) -- node[lbl, right]{every path} (server);
+  \draw[flow] (admin) -- node[lbl, below, sloped]{\texttt{/api/admin/*}} (server.south west);
+\end{tikzpicture}
+\caption{Components of GitaSaarthi. On a laptop, \texttt{server.py} listens on a local port and uses SQLite. On Vercel, the function in \texttt{api/index.py} hands every request to the same handler, and the data is kept in Turso. The dashed arrow shows the hosted path only.}
+\label{fig:architecture}
+\end{figure}

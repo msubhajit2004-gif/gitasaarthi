@@ -1,0 +1,92 @@
+\chapter{Introduction}
+
+\section{Overview and Background}
+
+Most worries are small when they start and large by the time anyone hears about them. A student is afraid of an exam, a person in their first job cannot stop replaying a meeting, someone misses a grandparent at midnight. None of this needs a doctor on the first night, and all of it is easier to carry when it is put into words. The tools within reach at that hour are usually a blank notes page, which asks nothing back, or a chatbot that answers every message in the same confident voice, whether or not it understood.
+
+GitaSaarthi (the name means ``the charioteer of the Gita'') is a small website for that hour. A person signs in and writes what is on their mind. Krishna acknowledges it and asks two questions. After the answers, the site offers one verse of the Bhagavad Gita with its meaning and a short exercise from cognitive behavioural therapy (CBT), such as writing down the thought and testing it. The person can keep a journal, check in their mood and see a streak of days on which they practised. The site is a space for reflection. It is not medical care and it says so on its pages.
+
+The project has five parts, which Chapter 4 describes in detail.
+
+\begin{itemize}
+  \item \textbf{The server:} one Python program that uses only the standard library. It serves the pages, signs people in, stores their data and passes requests to Gemini (source: \texttt{server.py}).
+  \item \textbf{The pages:} plain HTML, CSS and JavaScript for the chat, the dashboard, the sign-in page, the admin panel, Safe Harbor and the privacy note (source: \texttt{index.html}, \texttt{dashboard.html}, \texttt{admin.html}, \texttt{js/}).
+  \item \textbf{The conversation engine:} a curated library of 20 feelings and 31 daily verses, and the code that decides what a message means and what to answer. It runs in the browser and needs no network (source: \texttt{js/curated\_wisdom.js}, \texttt{js/dialogue.js}, \texttt{js/understand.js}, \texttt{js/gita\_knowledge.js}).
+  \item \textbf{Optional Gemini:} a person may save their own Gemini key, and the chat then uses Google's model for open-ended answers (source: \texttt{js/gemini\_service.js}, \texttt{server.py}).
+  \item \textbf{Storage and hosting:} SQLite on a laptop, or Turso behind a Vercel function when the site is hosted (source: \texttt{db\_turso.py}, \texttt{api/index.py}, \texttt{vercel.json}).
+\end{itemize}
+
+Three constraints shaped most of the later decisions.
+
+\begin{itemize}
+  \item \textbf{What people write is private:} message text is never stored. The server keeps only a topic label and a time for each conversation, and the journal that a person writes on purpose.
+  \item \textbf{It must work without an AI service:} a Gemini key can be missing, wrong, out of quota or slow. The site has to give sensible answers in all of those cases, and not only when the model is up.
+  \item \textbf{One person must be able to run it:} the server needs no packages, the tests run with one command, and the hosted version uses two free services.
+\end{itemize}
+
+\section{Problem Statement}
+
+A reflective chat is easy to build badly. A fixed list of replies feels like a form, and a language model alone invents facts, repeats itself and can answer a message about self-harm with a cheerful tip. The aim here is a conversation that stays on what the person said, ties its advice to a verse that really exists, and never hides the safety page.
+
+Four problems had to be solved, and each one appears again in the later chapters.
+
+\begin{itemize}
+  \item \textbf{A wrong answer is worse than no answer.} The first version of the offline engine matched exact keywords. A message such as ``I miss my grandfather'' matched nothing and got a fixed picker of four feelings, and ``what is karma?'' got the same picker. After a conversation, even ``what's the weather like'' got another verse about anxiety. Chapter 6 shows these cases and the repair.
+  \item \textbf{The AI service will sometimes fail.} A key may be wrong or retired, a model may hang, or a quota may run out. Waiting for each failing request and then printing an error on every reply makes the whole site feel broken, so failure has to be handled once and quietly.
+  \item \textbf{Crisis language must be caught every time.} A person who writes that they do not want to live needs a human helpline, not a verse. The check has to run before everything else, including when Gemini is on.
+  \item \textbf{The same account is used from more than one place.} A phone and a laptop must not overwrite each other's journal entries, and an operator must see how the site is used without reading anyone's words.
+\end{itemize}
+
+\section{Objectives of the System}
+
+The system has eight objectives. Each has a short identifier so that Chapter 12 can trace it to the evidence that supports or limits it.
+
+\begin{itemize}
+  \item \textbf{O1:} Offer a guided conversation. A message about a feeling must lead to an acknowledgement, two questions, then a verse with its meaning and one CBT exercise.
+  \item \textbf{O2:} Work fully offline from a curated library. The engine must understand paraphrases, greetings, thanks, Gita questions and off-topic requests, and must never cite a verse that is not in the library.
+  \item \textbf{O3:} Use Gemini only as an option. The key must be stored encrypted on the server, and a failure must fall back to the offline engine without a visible break.
+  \item \textbf{O4:} Put safety first. Crisis wording must show Safe Harbor with helplines before any other reply, with Gemini on or off.
+  \item \textbf{O5:} Give each person a private account. Passwords must be hashed with scrypt, sessions must expire, and a person's journal, moods and practice days must belong to them alone.
+  \item \textbf{O6:} Keep two devices in step. Edits made on two devices must be merged without losing an entry.
+  \item \textbf{O7:} Give the operator a safe view. An admin must see counts, a user list and a review queue for crisis alerts, and must never see a message or a journal.
+  \item \textbf{O8:} Run on free hosting and on a laptop, and prove it. The same code must run locally and on Vercel with Turso, and automated tests and an evaluation must show how well it works.
+\end{itemize}
+
+\section{Scope and Limitations}
+
+\subsection{In scope}
+
+The work covers the server and its data, the pages, the conversation engine and its library, the Gemini connection, two-device sync, the admin panel, the hosted deployment and the tests and evaluation that check them.
+
+\subsection{Limitations}
+
+The results are real but narrow. The main limits are listed here, and Section 12.3 holds the full list.
+
+\begin{itemize}
+  \item \textbf{Not medical care:} the site does not diagnose or treat anything. A verse that fits a feeling is not therapy, and the exercises have not been tested in a clinical study.
+  \item \textbf{No user study:} the evaluation uses a scenario of 43 cases written by the project team. Its text metrics measure word overlap with reference text, not whether a reply helped.
+  \item \textbf{A small library:} 20 feelings and 31 daily verses. A feeling with no matching words falls to one open question, not to an answer.
+  \item \textbf{Mostly English:} the intent rules and crisis wording cover English and a short list of Hindi and Hinglish phrases. Other languages are not covered.
+  \item \textbf{Gemini replies cannot be checked in advance:} the server limits what it sends and how often, but it cannot judge what the model writes.
+  \item \textbf{Free-tier limits:} Vercel Hobby is for non-commercial use, and Turso's free plan has quotas that the project has not stressed.
+\end{itemize}
+
+\section{Organisation of the Report}
+
+The report has 12 chapters and one appendix.
+
+\begin{itemize}
+  \item \textbf{Chapter 1, Introduction:} the problem, the objectives O1 to O8 and the scope.
+  \item \textbf{Chapter 2, Literature Review:} the related work and background that the design builds on.
+  \item \textbf{Chapter 3, System Requirements:} the roles, the functional and non-functional requirements and the use cases.
+  \item \textbf{Chapter 4, System Architecture:} the components, the data flow of one message, the trust boundaries and the main design decisions.
+  \item \textbf{Chapter 5, Server, Accounts and Storage:} the request handler, the tables, passwords, sessions, limits and the Turso adapter.
+  \item \textbf{Chapter 6, The Conversation Engine:} the library, retrieval, intents, Gita answers and the crisis check, with the cases that went wrong first.
+  \item \textbf{Chapter 7, Gemini Integration:} key storage, the proxy, model choice and the circuit breaker.
+  \item \textbf{Chapter 8, Sync, Admin Panel and Deployment:} two-device merge, the dashboard, the admin panel and the move to Vercel and Turso.
+  \item \textbf{Chapter 9, Evaluation and Results:} the tests, the RAGOps evaluation and the checks against a running site.
+  \item \textbf{Chapter 10, Security, Testing and Deployment:} the threats, the controls, the test layers and the release steps.
+  \item \textbf{Chapter 11, Standards Adopted:} the standards followed and where the repository enforces them.
+  \item \textbf{Chapter 12, Conclusion:} the results traced back to O1 to O8, the open problems and future work.
+  \item \textbf{Appendix A:} the repository map and directory structure.
+\end{itemize}

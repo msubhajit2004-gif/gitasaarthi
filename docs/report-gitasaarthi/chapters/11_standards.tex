@@ -1,0 +1,51 @@
+\chapter{Standards Adopted}
+
+This chapter lists the standards that the project follows and, for each one, the file or check that keeps it in force. A standard that is only written in a document is called a convention here, and the text says so. Where the repository has no enforcement, the text says that as well.
+
+\section{Web Standards}
+
+\textbf{Standard.} HTML, CSS and JavaScript follow the current web platform. Pages declare a character set and a viewport, and they use the native elements before any custom widget.
+
+\textbf{Where it is enforced.} The pages are served by \fp{server.py}, whose headers are set in one place. The markup is checked by \fp{tests/a11y_markup.test.js} for the elements the accessibility fixes depend on. Nothing checks the full HTML grammar.
+
+\section{Accessibility}
+
+\textbf{Standard.} Pages follow the Web Content Accessibility Guidelines 2.2 as far as the project could check them: each control has a name, focus is visible, landmarks mark the main regions, and colour is not the only signal \cite{wcag22}.
+
+\textbf{Where it is enforced.} An automated axe scan, which found and led to the fixes described in Chapter 10. The markup test pins those fixes. Keyboard use was checked by hand on the main flows. Colour contrast was chosen from the design guide and was not measured with a contrast tool, so it is a convention.
+
+\section{Security}
+
+\textbf{Standard.} Passwords are stored only as memory-hard hashes. Secrets live in environment variables or in encrypted storage, never in the repository. Every change to data is authenticated and checked for origin \cite{owasp21}.
+
+\textbf{Where it is enforced.} \fp{server.py} for hashing, sessions, origin checks and encryption; \fp{tests/test_server.py} for each of them; \fp{tests/test_hosted_defaults.py} for the start-up requirements. The rule against committing secrets is a convention, checked by review.
+
+\section{Privacy}
+
+\textbf{Standard.} Message text is not stored on the server. The server keeps topic labels, times and the content a person saves on purpose. Administrators see counts and names only.
+
+\textbf{Where it is enforced.} The \fp{events} table has no text column (Table~\ref{tab:constraints}). The admin queries are tested not to return message fields. The privacy page states what is kept, and it is part of the browser smoke test.
+
+\section{Data and Configuration}
+
+\textbf{Standard.} Configuration that differs between deployments lives in the environment. The same code runs on a laptop and on the hosted platform, and the differences are in configuration only.
+
+\textbf{Where it is enforced.} Table~\ref{tab:env} lists the variables. \fp{tests/test_hosted_defaults.py} checks the hosted settings, and the start-up refuses to run without the required ones.
+
+\section{Testing}
+
+\textbf{Standard.} Behaviour is specified by a test before or with the change that delivers it. A bug that was found is kept as a test.
+
+\textbf{Where it is enforced.} \texttt{check.py} runs the suites (Chapter 9). Several tests record a fault that happened in use, such as the recursion of \fp{handle_request} and the rewrite that bypassed the sign-in gate. This practice is a convention; the project does not enforce test-first development by tooling.
+
+\section{Writing and Copy}
+
+\textbf{Standard.} Copy is plain, warm and direct. It uses no exclamation marks, no cheering, no emoji and no medical claim, and it describes what the site does and does not do. The project's design guide, \fp{DESIGN.md}, sets the voice and the palette.
+
+\textbf{Where it is enforced.} The design guide is read before visual changes, and a reviewer checks copy against it. No tool checks the copy, so this is a convention.
+
+\section{Documentation}
+
+\textbf{Standard.} The README states how to run, configure and deploy the site, and the report describes the design and the evidence. Generated files, such as the coverage map of the engine, say what generated them.
+
+\textbf{Where it is enforced.} The README is kept in the repository and is read before each release. The evaluation README in \fp{tests/eval/} gives the commands to reproduce each number in Chapter 9.

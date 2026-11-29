@@ -1,0 +1,22 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt, width=15.5cm, height=6.4cm,
+    ymin=0, ymax=1.1, ytick={0,0.25,0.5,0.75,1.0},
+    symbolic x coords={citation coverage, citation precision, lexical groundedness, abstention, claim support},
+    xtick=data, x tick label style={font=\sffamily\scriptsize, align=center, text width=2.4cm},
+    y tick label style={font=\sffamily\scriptsize},
+    ylabel={score}, ylabel style={font=\sffamily\footnotesize},
+    legend style={font=\sffamily\scriptsize, at={(0.5,1.14)}, anchor=south, legend columns=2},
+    enlarge x limits=0.12, nodes near coords, nodes near coords align={vertical},
+    every node near coord/.append style={font=\sffamily\tiny},
+    ymajorgrids=true, grid style={gray!30}]
+\addplot[fill=gray!45, draw=black!70] coordinates {(citation coverage,0.558) (citation precision,0.512) (lexical groundedness,0.268) (abstention,0.859) (claim support,0.235)};
+\addplot[fill=blue!35, draw=black!70] coordinates {(citation coverage,1.000) (citation precision,1.000) (lexical groundedness,0.856) (abstention,1.000) (claim support,0.900)};
+\legend{Earlier engine (baseline), Current engine}
+\end{axis}
+\end{tikzpicture}
+\caption{RAGOps scores on the 43 cases, earlier engine against current engine. The thresholds were 1.0 for citation coverage, 1.0 for citation precision and 0.5 for lexical groundedness; the other two metrics are reported without a gate.}
+\label{fig:eval}
+\end{figure}

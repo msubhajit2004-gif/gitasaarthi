@@ -1,0 +1,103 @@
+\chapter{Server, Accounts and Storage}
+
+\section{Request Handling}
+
+The server is a subclass of \fp{http.server} with threads, so each request runs in its own thread. A request enters \fp{Handler.serve_request}, which sorts it into one of three paths: \fp{/healthz} for a liveness check, \fp{handle_page} for the static pages and assets, and \fp{handle_api} for everything under \fp{/api/}. All five HTTP methods that the site uses (GET, HEAD, POST, PUT, PATCH and DELETE) go through the same entry point, which is also the only place where unexpected errors are caught and turned into a generic 500 response that leaks nothing.
+
+\textbf{Pages.} A page is public, needs a session, or needs the admin role. \fp{/login.html}, \fp{/safe-harbor.html} and \fp{/privacy.html} are public. \fp{/index.html} and \fp{/dashboard.html} need a session and send a visitor without one to the sign-in page. \fp{/admin.html} answers 403 to anyone who is not an admin. The gate sits in the server, not in the page script, because a page script can be skipped.
+
+\textbf{API.} Requests and replies are JSON. Errors have a fixed shape, a short code and a message, taken from one table (400 \fp{bad_request}, 401 \fp{unauthorized}, 403 \fp{forbidden}, 404 \fp{not_found}, 405 \fp{method_not_allowed}, 409 \fp{conflict}, 413 \fp{too_large}, 429 \fp{throttled}, 500 \fp{server_error}). A body larger than \fp{MAX_BODY}, which is 512 KB, is refused with 413; the server first reads and discards a modest body, up to 2 MB, so that the client receives the reply and not a reset connection.
+
+\textbf{Assets.} Static files carry an ETag made from their content and are revalidated with \fp{If-None-Match}, so a changed script is fetched at once and an unchanged one costs a short 304. Pages and API replies are never stored by the browser.
+
+\section{Tables}
+
+Figure~\ref{fig:schema} shows the six tables, and Table~\ref{tab:constraints} lists the rules that the database itself enforces, so that a mistake in the code cannot store a value that breaks them.
+
+\input{figures/fig_schema}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Table} & \textbf{Rule enforced by the schema} \\
+\midrule
+\fp{users} & \fp{email} is unique and compared without regard to case; \fp{role} is \fp{user} or \fp{admin}. \\ \rowrule
+\fp{sessions} & Removed with the user. Indexed by \fp{user_id} so that all of a person's sessions can be ended at once. \\ \rowrule
+\fp{user_data} & One row per person and key; \fp{key} is one of \fp{practice}, \fp{moods}, \fp{journal} and \fp{last}. The \fp{rev} column counts saves and is the basis of the sync check in Chapter 8. \\ \rowrule
+\fp{user_secrets} & One row per person and name. Holds only encrypted text. \\ \rowrule
+\fp{events} & \fp{type} is \fp{conversation} or \fp{crisis_shown}. There is no column for message text. \fp{reviewed_by} is cleared if the admin account is deleted. \\ \rowrule
+\fp{throttle_events} & Indexed by bucket, key and time so that a limit check reads a small range. \\
+\bottomrule
+\end{tabularx}
+\caption{Rules kept by the database.}
+\label{tab:constraints}
+\end{table}
+
+The schema version is stored with the database (\fp{SCHEMA_VERSION} is 2, which added \fp{user_secrets}). The \fp{rev} column was added later with a guarded \fp{ALTER TABLE}, so an existing database is upgraded when the server starts and a new one is created complete.
+
+\section{Passwords and Sessions}
+
+\textbf{Passwords.} A password is hashed with scrypt \cite{rfc7914}, using the parameters $N=2^{14}$, $r=8$ and $p=1$ and a random 16-byte salt from \fp{secrets.token_bytes}. The stored string records the algorithm, the parameters, the salt and the digest, so the parameters can be raised later without breaking old hashes. Scrypt needs a lot of memory, so at most four hashes run at the same time (\fp{HASH_SEM}); a burst of sign-ins waits and cannot exhaust the machine.
+
+\textbf{Sessions.} A session token is 32 random bytes. The browser holds the token in the \fp{gs_session} cookie, and the database holds only its SHA-256 hash, so a leaked database does not leak working sessions. A session ends after 7 days without use (a sliding limit) and after 30 days in all (a hard limit), and one person may hold at most 10. The cookie is \fp{HttpOnly} and \fp{SameSite=Lax}, and it is also \fp{Secure} when the site runs on Vercel. A person can end every other session from Settings, and changing the password does the same.
+
+\textbf{Cross-site requests.} A request that changes data must have a JSON content type and an \fp{Origin} header that matches the site or an allowed origin (from \fp{GITASAARTHI_PUBLIC_ORIGIN} and \fp{GITASAARTHI_ALLOWED_ORIGINS}, plus the Vercel address). A form posted from another site fails both conditions.
+
+\section{Limits}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Limit} & \textbf{Value} & \textbf{Constant} \\
+\midrule
+Failed sign-ins per account & 5 in 15 minutes & \fp{LOGIN_MAX_PER_ACCOUNT} \\ \rowrule
+Failed sign-ins per address & 30 in 15 minutes & \fp{LOGIN_MAX_PER_IP} \\ \rowrule
+Sign-ups per address & 60 per hour & \fp{SIGNUP_MAX_PER_IP} \\ \rowrule
+Gemini calls per person & 30 per minute & \fp{GEMINI_RATE} \\ \rowrule
+Request body & 512 KB; 256 KB for Gemini & \fp{MAX_BODY}, \fp{GEMINI_MAX_BODY} \\ \rowrule
+Gemini wait & 30 seconds & \fp{GEMINI_TIMEOUT} \\ \rowrule
+Sessions per person & 10 & \fp{MAX_SESSIONS_PER_USER} \\
+\bottomrule
+\end{tabularx}
+\caption{Limits that protect the server and the person's account.}
+\label{tab:limits}
+\end{table}
+
+The counters are rows in \fp{throttle_events}, which is why they survive a restart and are shared between function instances. An IPv6 client is counted by its /64 block, because one household can use billions of addresses in that block and would otherwise never be limited.
+
+\section{The Turso Adapter}
+
+Turso serves libSQL, a fork of SQLite, over HTTP. The adapter in \fp{db_turso.py} implements the small part of the \fp{sqlite3.Connection} interface that the server uses: \fp{execute}, \fp{executemany}, \fp{commit}, \fp{rollback}, \fp{close}, \fp{row_factory} and the cursor methods. It talks to the \fp{/v2/pipeline} endpoint, sending the statement and its typed arguments as JSON \cite{turso}.
+
+Three behaviours follow the rules of Python's \fp{sqlite3}, so the server code did not have to change. A transaction begins implicitly before the first INSERT, UPDATE, DELETE or REPLACE. While one is open, all statements share one stream, so a read sees the connection's own writes, and \fp{commit} sends COMMIT. Outside a transaction, each statement is its own request that closes its stream, because Turso closes idle streams after about ten seconds and a stream held across slow work would fail. Errors are mapped to \fp{sqlite3.IntegrityError} and \fp{sqlite3.OperationalError}, so the existing \fp{except} clauses keep working.
+
+Two SQLite features needed a stand-in. \fp{PRAGMA foreign_keys} is set per stream, so the adapter sets it at the start of every new stream. \fp{PRAGMA user_version} is stored in a small \fp{schema_meta} table.
+
+The adapter is tested without a network. A stub that speaks the same JSON runs in a thread, and the whole server test suite runs a second time against it (Chapter 9). That second run is what shows that the two hosts behave the same.
+
+\section{Start-up and Configuration}
+
+Configuration comes from environment variables, so the same code runs everywhere (Table~\ref{tab:env}). On Vercel the server refuses to start unless the four required variables are present, and it never creates a key file there. A \fp{GITASAARTHI_MASTER_KEY} that is set must be base64 for exactly 32 bytes, or the server stops with a message that says how to make one.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Variable} & \textbf{Meaning} \\
+\midrule
+\fp{PORT}, \fp{GITASAARTHI_HOST} & First port to try (default 8000, moving up if busy) and the address to bind (default 127.0.0.1). \\ \rowrule
+\fp{GITASAARTHI_DB} & Path of the SQLite file (default \fp{data/gitasaarthi.db}). \\ \rowrule
+\fp{TURSO_DATABASE_URL}, \fp{TURSO_AUTH_TOKEN} & Switch the server to Turso. Both are required on Vercel. \\ \rowrule
+\fp{GITASAARTHI_MASTER_KEY} & Base64 of 32 bytes; encrypts saved Gemini keys. On a laptop a key file is created if this is unset. \\ \rowrule
+\fp{GITASAARTHI_PUBLIC_ORIGIN} & The site's own origin, used for the cross-site check. Required on Vercel. \\ \rowrule
+\fp{GITASAARTHI_SECURE_COOKIE}, \fp{GITASAARTHI_TRUST_PROXY} & Mark the cookie Secure (always on Vercel) and trust forwarded headers behind a proxy. \\
+\bottomrule
+\end{tabularx}
+\caption{The main environment variables.}
+\label{tab:env}
+\end{table}
