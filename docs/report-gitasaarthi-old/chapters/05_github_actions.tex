@@ -1,0 +1,9 @@
+\chapter{Authentication and Session Management}
+\section{Account Lifecycle}
+Users create accounts by submitting a name, email and password. The server stores a scrypt password hash, normalises the email and creates a session. Login and signup operations are throttled per account and IP address.
+
+\section{Sessions}
+A session cookie is \texttt{HttpOnly}, \texttt{SameSite=Lax} and secure when deployed over HTTPS. The cookie contains a random value; only its SHA-256 hash is stored in SQLite or Turso. Sessions expire after seven days without use or 30 days from creation, whichever occurs first.
+
+\section{Administrative Access}
+The administrator role is stored in the user table and rechecked on every administrator page and API request. The command-line tool creates or resets roles and passwords, and the administration interface shows aggregate health-support events and allows a reviewer to mark crisis alerts as reviewed.

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "GitaSaarthi System Architecture",
+    "output": ".archify/architecture-gitasaarthi-system-20261210-001800/gitasaarthi-system.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/msubhajit2004-gif/gitasaarthi.git",
+      "revision": "997db8b0252ad94b8b61b2475232e75d87696ec2"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User Browser",
+      "sublabel": "HTML pages & audio",
+      "icon": "person",
+      "sources": [
+        { "path": "index.html", "line": 1, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "frontend_app",
+      "type": "frontend",
+      "label": "Web App & Sync",
+      "sublabel": "js/app.js + account.js",
+      "tag": "3-way merge",
+      "sources": [
+        { "path": "js/app.js", "line": 1, "end_line": 27 },
+        { "path": "js/account.js", "line": 1, "end_line": 35 }
+      ]
+    },
+    {
+      "id": "dialogue_engine",
+      "type": "frontend",
+      "label": "Offline Dialogue",
+      "sublabel": "CBT & Gita verses",
+      "tag": "Crisis check first",
+      "sources": [
+        { "path": "js/dialogue.js", "line": 1, "end_line": 40 }
+      ]
+    },
+    {
+      "id": "gemini_client",
+      "type": "frontend",
+      "label": "Gemini Client",
+      "sublabel": "js/gemini_service.js",
+      "tag": "Circuit breaker",
+      "sources": [
+        { "path": "js/gemini_service.js", "line": 6, "end_line": 23 }
+      ]
+    },
+    {
+      "id": "vercel_edge",
+      "type": "cloud",
+      "label": "Vercel Edge",
+      "sublabel": "Routes /(.*) (iad1)",
+      "sources": [
+        { "path": "vercel.json", "line": 1, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "vercel_entry",
+      "type": "backend",
+      "label": "Vercel Handler",
+      "sublabel": "api/index.py",
+      "sources": [
+        { "path": "api/index.py", "line": 25, "end_line": 55 }
+      ]
+    },
+    {
+      "id": "python_server",
+      "type": "backend",
+      "label": "Python API Server",
+      "sublabel": "server.py (stdlib)",
+      "tag": "scrypt + CSRF + CSP",
+      "sources": [
+        { "path": "server.py", "line": 1127, "end_line": 1185 }
+      ]
+    },
+    {
+      "id": "db_layer",
+      "type": "database",
+      "label": "Turso / SQLite DB",
+      "sublabel": "db_turso.py or local file",
+      "tag": "users, data, secrets",
+      "sources": [
+        { "path": "server.py", "line": 267, "end_line": 277 },
+        { "path": "db_turso.py", "line": 1, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "gemini_api",
+      "type": "external",
+      "label": "Google Gemini API",
+      "sublabel": "v1beta generateContent",
+      "sources": [
+        { "path": "server.py", "line": 1440, "end_line": 1464 }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Browser Runtime",
+      "wraps": ["frontend_app", "dialogue_engine", "gemini_client"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Vercel / Python Runtime (iad1)",
+      "wraps": ["vercel_entry", "python_server"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-edge",
+      "from": "user",
+      "to": "vercel_edge",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge-to-entry",
+      "from": "vercel_edge",
+      "to": "vercel_entry",
+      "label": "route /(.*)"
+    },
+    {
+      "id": "entry-to-server",
+      "from": "vercel_entry",
+      "to": "python_server",
+      "label": "Handler"
+    },
+    {
+      "id": "user-to-frontend",
+      "from": "user",
+      "to": "frontend_app",
+      "label": "loads UI"
+    },
+    {
+      "id": "frontend-to-dialogue",
+      "from": "frontend_app",
+      "to": "dialogue_engine",
+      "label": "local turn"
+    },
+    {
+      "id": "frontend-to-gemini-client",
+      "from": "frontend_app",
+      "to": "gemini_client",
+      "label": "AI reply (optional)",
+      "variant": "dashed"
+    },
+    {
+      "id": "frontend-to-server",
+      "from": "frontend_app",
+      "to": "python_server",
+      "label": "sync /api/me/data",
+      "variant": "security"
+    },
+    {
+      "id": "gemini-client-to-server",
+      "from": "gemini_client",
+      "to": "python_server",
+      "label": "POST /api/gemini/generate",
+      "variant": "security"
+    },
+    {
+      "id": "server-to-db",
+      "from": "python_server",
+      "to": "db_layer",
+      "label": "SQL / Hrana HTTP"
+    },
+    {
+      "id": "server-to-gemini",
+      "from": "python_server",
+      "to": "gemini_api",
+      "label": "HTTPS + user key",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Offline-First Client",
+      "items": [
+        "Dialogue engine runs locally in browser with crisis check before verse matching",
+        "Account sync mirrors localStorage keys via 3-way merge when signed in"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Zero-Dependency Python Backend",
+      "items": [
+        "Vercel routes all requests to api/index.py -> server.Handler",
+        "Uses Turso Hrana HTTP v2 when TURSO_DATABASE_URL is set, else local SQLite"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Security & AI Proxy",
+      "items": [
+        "scrypt passwords, HttpOnly gs_session cookies, Origin CSRF checks, CSP",
+        "Per-user Gemini API keys stay encrypted in user_secrets; browser never sees them"
+      ]
+    }
+  ]
+}

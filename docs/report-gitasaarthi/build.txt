@@ -1,0 +1,1571 @@
+﻿Initial Win CP for (console input, console output, system): (CP65001, CP65001, CP1252)
+I changed them all to CP1252
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'xelatex'...
+Rule 'xelatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'xelatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'xelatex'
+------------
+------------
+Running 'xelatex -no-pdf -interaction=nonstopmode -halt-on-error -recorder  "main.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xp
+arse.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-
+xetex.def)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec-xe
+tex.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.cf
+g)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+ (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cf
+g))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.st
+y (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphic
+s.cfg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\xetex.d
+ef)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.
+sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdef
+inekeys.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescap
+e.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexc
+mds.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarer
+r.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\get
+titlestring.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.
+sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringen
+c.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintc
+alc.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hxetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerun
+filecheck.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniq
+uecounter.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.c
+fg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.l
+tx)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-
+xetex.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+cfg))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cf
+g))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+ (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/seqsplit\seqsplit.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.st
+y))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\ti
+kz.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.s
+ty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs
+.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-common.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-latex.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfr
+cs.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.t
+ex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfco
+re.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfs
+ys.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eyslibraryfiltered.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+f.cfg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-xetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-dvipdfmx.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-common-pdf.def))))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsyssoftpath.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsysprotocol.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+core.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathut
+il.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpa
+rser.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.basic.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.trigonometric.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.random.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.comparison.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.base.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.round.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.misc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.integerarithmetics.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathca
+lc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfl
+oat.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.co
+de.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepoints.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathconstruct.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathusage.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corescopes.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coregraphicstate.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransformations.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corequick.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreobjects.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathprocessing.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corearrows.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreshade.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreimage.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreexternal.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corelayers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransparency.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepatterns.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corerdf.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleshapes.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleplot.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-0-65.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-1-18.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor
+.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkey
+s.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgff
+or.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz\tikz.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplothandlers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+ulematrix.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+revision.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+ore.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfpl
+otssysgeneric.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfp
+lotslibrary.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_loader.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructure.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructureext.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsarray.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsmatrix.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\
+pgfplotstableshared.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsdeque.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.data.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.verb.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfl
+ibrarypgfplots.surfshading.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+brarypgfplots.surfshading.pgfsys-xetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+brarypgfplots.surfshading.pgfsys-dvipdfmx.def))))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolormap.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolor.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotss
+tackedplots.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsp
+lothandlers.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplothandler.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplotimage.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+scaling.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+oordprocessing.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+errorbars.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+markers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotst
+icks.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+paths.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uledecorations.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathmorphing.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathreplacing.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
+librarypgfplots.contourlua.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryplotmarks.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplotmarks.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarycalc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryshapes.geometric.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shap
+es\pgflibraryshapes.geometric.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryarrows.meta.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryfit.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarybackgrounds.code.tex) (main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+
+Package microtype Warning: Unable to apply patch `footnote' on input line 146.
+
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+(frontmatter/title.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
+) [1]) (frontmatter/certificate.tex [2]) (frontmatter/declaration.tex [3])
+(frontmatter/acknowledgement.tex [4]) (frontmatter/abstract.tex [5])
+(frontmatter/contributors.tex [6])
+No file main.toc.
+[7]
+No file main.lof.
+[8]
+No file main.lot.
+[9] (chapters/01_introduction.tex
+Chapter 1.
+[1] [2] [3] [4]) (chapters/02_literature_review.tex [5]
+Chapter 2.
+
+LaTeX Warning: Citation `beck76' on page 6 undefined on input line 7.
+
+
+LaTeX Warning: Citation `hofmann12' on page 6 undefined on input line 7.
+
+
+LaTeX Warning: Citation `torous21' on page 6 undefined on input line 7.
+
+
+LaTeX Warning: Citation `weizenbaum66' on page 6 undefined on input line 10.
+
+
+LaTeX Warning: Citation `fitzpatrick17' on page 6 undefined on input line 10.
+
+
+LaTeX Warning: Citation `abdalrazaq20' on page 6 undefined on input line 10.
+
+[6]
+
+LaTeX Warning: Citation `ji23' on page 7 undefined on input line 13.
+
+
+LaTeX Warning: Citation `gemini23' on page 7 undefined on input line 13.
+
+
+LaTeX Warning: Citation `lewis20' on page 7 undefined on input line 16.
+
+
+LaTeX Warning: Citation `salton88' on page 7 undefined on input line 16.
+
+
+LaTeX Warning: Citation `manning08' on page 7 undefined on input line 16.
+
+
+LaTeX Warning: Citation `miner16' on page 7 undefined on input line 19.
+
+
+LaTeX Warning: Citation `telemanas' on page 7 undefined on input line 19.
+
+
+LaTeX Warning: Citation `easwaran07' on page 7 undefined on input line 22.
+
+[7]
+
+LaTeX Warning: Citation `kleppmann19' on page 8 undefined on input line 25.
+
+
+LaTeX Warning: Citation `khanna07' on page 8 undefined on input line 25.
+
+
+LaTeX Warning: Citation `rfc7914' on page 8 undefined on input line 28.
+
+
+LaTeX Warning: Citation `rfc6265' on page 8 undefined on input line 28.
+
+
+LaTeX Warning: Citation `csp3' on page 8 undefined on input line 28.
+
+
+LaTeX Warning: Citation `owasp21' on page 8 undefined on input line 28.
+
+
+LaTeX Warning: Citation `wcag22' on page 8 undefined on input line 28.
+
+
+LaTeX Warning: Citation `vercel' on page 8 undefined on input line 31.
+
+
+LaTeX Warning: Citation `turso' on page 8 undefined on input line 31.
+
+
+LaTeX Warning: Citation `geminiapi' on page 8 undefined on input line 31.
+
+
+LaTeX Warning: Reference `tab:gaps' on page 8 undefined on input line 34.
+
+
+LaTeX Warning: Citation `hofmann12' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `fitzpatrick17' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `miner16' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `abdalrazaq20' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `ji23' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `lewis20' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `salton88' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `kleppmann19' on page 8 undefined on input line 49.
+
+
+LaTeX Warning: Citation `khanna07' on page 8 undefined on input line 49.
+
+) (chapters/03_requirements.tex [8] [9]
+Chapter 3.
+
+LaTeX Warning: Reference `tab:fr1' on page 10 undefined on input line 37.
+
+
+LaTeX Warning: Reference `tab:fr2' on page 10 undefined on input line 37.
+
+
+LaTeX Warning: Reference `fig:schema' on page 10 undefined on input line 98.
+
+
+LaTeX Warning: Reference `tab:uc' on page 10 undefined on input line 105.
+
+[10]) (chapters/04_architecture.tex [11] [12] [13] [14] [15]
+Chapter 4.
+
+LaTeX Warning: Reference `fig:architecture' on page 16 undefined on input line 
+5.
+
+
+LaTeX Warning: Reference `tab:components' on page 16 undefined on input line 5.
+
+
+(figures/fig_architecture.tex)
+
+LaTeX Warning: Reference `fig:dfd0' on page 16 undefined on input line 34.
+
+
+LaTeX Warning: Reference `fig:dfd1' on page 16 undefined on input line 34.
+
+(figures/fig_dfd.tex)
+
+LaTeX Warning: Reference `tab:trust' on page 16 undefined on input line 61.
+
+
+LaTeX Warning: Reference `tab:secrets' on page 16 undefined on input line 61.
+
+[16] [17] [18]
+
+LaTeX Warning: Reference `tab:decisions' on page 19 undefined on input line 106
+.
+
+[19]) (chapters/05_server_storage.tex [20] [21]
+Chapter 5.
+
+LaTeX Warning: Reference `fig:schema' on page 22 undefined on input line 15.
+
+
+LaTeX Warning: Reference `tab:constraints' on page 22 undefined on input line 1
+5.
+
+(figures/fig_schema.tex)
+
+LaTeX Warning: Citation `rfc7914' on page 22 undefined on input line 42.
+
+[22] [23]
+
+LaTeX Warning: Citation `turso' on page 24 undefined on input line 74.
+
+[24]
+
+LaTeX Warning: Reference `tab:env' on page 25 undefined on input line 84.
+
+) (chapters/06_conversation_engine.tex [25] [26]
+Chapter 6.
+
+LaTeX Warning: Reference `tab:baseline' on page 27 undefined on input line 16.
+
+
+LaTeX Warning: Reference `fig:turn' on page 27 undefined on input line 39.
+
+[27] (figures/fig_turn.tex)
+
+LaTeX Warning: Citation `salton88' on page 28 undefined on input line 51.
+
+
+LaTeX Warning: Citation `manning08' on page 28 undefined on input line 51.
+
+[28] [29] [30]) (chapters/07_gemini.tex [31]
+Chapter 7.
+[32]
+
+LaTeX Warning: Reference `fig:breaker' on page 33 undefined on input line 34.
+
+(figures/fig_breaker.tex) [33]) (chapters/08_sync_admin_deploy.tex [34]
+[35]
+Chapter 8.
+
+LaTeX Warning: Reference `fig:merge' on page 36 undefined on input line 11.
+
+(figures/fig_merge.tex) [36] [37] [38]) (chapters/09_evaluation.tex [39]
+Chapter 9.
+
+LaTeX Warning: Reference `tab:before' on page 40 undefined on input line 19.
+
+[40]
+
+LaTeX Warning: Reference `tab:after' on page 41 undefined on input line 43.
+
+
+LaTeX Warning: Reference `fig:eval' on page 41 undefined on input line 65.
+
+[41] (figures/fig_eval.tex)
+
+LaTeX Warning: Reference `tab:categories' on page 42 undefined on input line 69
+.
+
+[42]
+
+LaTeX Warning: Reference `tab:tests' on page 43 undefined on input line 96.
+
+[43]) (chapters/10_security_testing.tex [44]
+Chapter 10.
+[45] [46]) (chapters/11_standards.tex [47]
+Chapter 11.
+
+LaTeX Warning: Citation `wcag22' on page 48 undefined on input line 13.
+
+
+LaTeX Warning: Citation `owasp21' on page 48 undefined on input line 19.
+
+[48]
+
+LaTeX Warning: Reference `tab:constraints' on page 49 undefined on input line 2
+7.
+
+
+LaTeX Warning: Reference `tab:env' on page 49 undefined on input line 33.
+
+[49]) (chapters/12_conclusion.tex [50]
+Chapter 12.
+
+LaTeX Warning: Reference `tab:traceability' on page 51 undefined on input line 
+13.
+
+(chapters/12a_limits_future.tex [51] [52] [53]))
+(chapters/appendix_a_structure.tex [54]
+Appendix A.
+) (chapters/appendix_a_tree.tex [55]) [56] (bibliography.tex [57]) [58]
+(main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+Output written on main.xdv (67 pages, 1254236 bytes).
+Transcript written on main.log.
+latexmk : xelatex: major issue: So far, you have not checked for MiKTeX updates.
+At line:4 char:1
++ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex *>  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (xelatex: major ...MiKTeX updates.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: References changed.
+Latexmk: Missing input file 'main.toc' message in .log file:
+  No file main.toc.
+Latexmk: Missing input file 'main.lof' message in .log file:
+  No file main.lof.
+Latexmk: Missing input file 'main.lot' message in .log file:
+  No file main.lot.
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'main.xdv'
+Latexmk: applying rule 'xelatex'...
+Rule 'xelatex':  Reasons for rerun
+Changed files or newly in use/created:
+  main.aux
+  main.lof
+  main.lot
+  main.out
+  main.toc
+
+------------
+Run number 2 of rule 'xelatex'
+------------
+------------
+Running 'xelatex -no-pdf -interaction=nonstopmode -halt-on-error -recorder  "main.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xp
+arse.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-
+xetex.def)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec-xe
+tex.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.cf
+g)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+ (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cf
+g))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.st
+y (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphic
+s.cfg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\xetex.d
+ef)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.
+sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdef
+inekeys.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescap
+e.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexc
+mds.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarer
+r.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\get
+titlestring.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.
+sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringen
+c.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintc
+alc.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hxetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerun
+filecheck.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniq
+uecounter.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.c
+fg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.l
+tx)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-
+xetex.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+cfg))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cf
+g))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+ (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/seqsplit\seqsplit.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.st
+y))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\ti
+kz.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.s
+ty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs
+.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-common.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-latex.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfr
+cs.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.t
+ex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfco
+re.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfs
+ys.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eyslibraryfiltered.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+f.cfg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-xetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-dvipdfmx.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-common-pdf.def))))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsyssoftpath.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsysprotocol.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+core.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathut
+il.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpa
+rser.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.basic.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.trigonometric.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.random.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.comparison.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.base.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.round.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.misc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.integerarithmetics.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathca
+lc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfl
+oat.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.co
+de.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepoints.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathconstruct.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathusage.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corescopes.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coregraphicstate.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransformations.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corequick.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreobjects.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathprocessing.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corearrows.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreshade.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreimage.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreexternal.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corelayers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransparency.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepatterns.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corerdf.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleshapes.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleplot.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-0-65.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-1-18.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor
+.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkey
+s.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgff
+or.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz\tikz.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplothandlers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+ulematrix.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+revision.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+ore.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfpl
+otssysgeneric.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfp
+lotslibrary.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_loader.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructure.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructureext.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsarray.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsmatrix.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\
+pgfplotstableshared.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsdeque.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.data.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.verb.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfl
+ibrarypgfplots.surfshading.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+brarypgfplots.surfshading.pgfsys-xetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+brarypgfplots.surfshading.pgfsys-dvipdfmx.def))))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolormap.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolor.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotss
+tackedplots.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsp
+lothandlers.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplothandler.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplotimage.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+scaling.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+oordprocessing.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+errorbars.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+markers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotst
+icks.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+paths.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uledecorations.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathmorphing.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathreplacing.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
+librarypgfplots.contourlua.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryplotmarks.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplotmarks.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarycalc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryshapes.geometric.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shap
+es\pgflibraryshapes.geometric.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryarrows.meta.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryfit.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarybackgrounds.code.tex) (main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(main.out) (main.out)
+
+Package microtype Warning: Unable to apply patch `footnote' on input line 146.
+
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+(frontmatter/title.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
+) [1]) (frontmatter/certificate.tex [2]) (frontmatter/declaration.tex [3])
+(frontmatter/acknowledgement.tex [4]) (frontmatter/abstract.tex [5])
+(frontmatter/contributors.tex [6]) (main.toc [7] [8] [9]) [10] (main.lof)
+[11] (main.lot [12]) [13] (chapters/01_introduction.tex
+Chapter 1.
+[1] [2] [3] [4]) (chapters/02_literature_review.tex [5]
+Chapter 2.
+[6] [7]) (chapters/03_requirements.tex [8] [9]
+Chapter 3.
+[10]) (chapters/04_architecture.tex [11] [12] [13] [14] [15]
+Chapter 4.
+(figures/fig_architecture.tex) (figures/fig_dfd.tex) [16] [17] [18] [19])
+(chapters/05_server_storage.tex [20] [21]
+Chapter 5.
+(figures/fig_schema.tex) [22] [23] [24]) (chapters/06_conversation_engine.tex
+[25] [26]
+Chapter 6.
+[27] (figures/fig_turn.tex) [28] [29] [30]) (chapters/07_gemini.tex [31]
+Chapter 7.
+[32] (figures/fig_breaker.tex) [33]) (chapters/08_sync_admin_deploy.tex
+[34] [35]
+Chapter 8.
+(figures/fig_merge.tex) [36] [37] [38]) (chapters/09_evaluation.tex [39]
+Chapter 9.
+[40] [41] (figures/fig_eval.tex) [42] [43]) (chapters/10_security_testing.tex
+[44]
+Chapter 10.
+[45] [46]) (chapters/11_standards.tex [47]
+Chapter 11.
+[48] [49]) (chapters/12_conclusion.tex [50]
+Chapter 12.
+(chapters/12a_limits_future.tex [51] [52] [53]))
+(chapters/appendix_a_structure.tex [54]
+Appendix A.
+) (chapters/appendix_a_tree.tex [55]) [56] (bibliography.tex [57]) [58]
+(main.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+Output written on main.xdv (71 pages, 1469300 bytes).
+Transcript written on main.log.
+xelatex: major issue: So far, you have not checked for MiKTeX updates.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: References changed.
+Latexmk: Log file says output to 'main.xdv'
+Latexmk: applying rule 'xelatex'...
+Rule 'xelatex':  Reasons for rerun
+Changed files or newly in use/created:
+  main.aux
+  main.toc
+
+------------
+Run number 3 of rule 'xelatex'
+------------
+------------
+Running 'xelatex -no-pdf -interaction=nonstopmode -halt-on-error -recorder  "main.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xp
+arse.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-
+xetex.def)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec-xe
+tex.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fontspec\fontspec.cf
+g)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+ (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cf
+g))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.st
+y (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphic
+s.cfg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\xetex.d
+ef)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.
+sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdef
+inekeys.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescap
+e.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexc
+mds.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarer
+r.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\get
+titlestring.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.
+sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringen
+c.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintc
+alc.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hxetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerun
+filecheck.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniq
+uecounter.sty)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.c
+fg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.l
+tx)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-
+xetex.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.
+cfg))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cf
+g))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+ (C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/seqsplit\seqsplit.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.st
+y))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.st
+y)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\ti
+kz.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.s
+ty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs
+.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-common.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-latex.def)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfr
+cs.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.t
+ex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfco
+re.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfs
+ys.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eyslibraryfiltered.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+f.cfg)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-xetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-dvipdfmx.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-common-pdf.def))))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsyssoftpath.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsysprotocol.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+core.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathut
+il.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpa
+rser.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.basic.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.trigonometric.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.random.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.comparison.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.base.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.round.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.misc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.integerarithmetics.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathca
+lc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfl
+oat.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.co
+de.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepoints.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathconstruct.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathusage.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corescopes.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coregraphicstate.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransformations.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corequick.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreobjects.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathprocessing.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corearrows.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreshade.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreimage.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreexternal.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corelayers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransparency.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepatterns.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corerdf.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleshapes.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleplot.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-0-65.sty)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-1-18.sty))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor
+.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkey
+s.sty
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgff
+or.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz\tikz.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplothandlers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+ulematrix.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.st
+y
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+revision.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+ore.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfpl
+otssysgeneric.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfp
+lotslibrary.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_loader.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructure.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructureext.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsarray.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsmatrix.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\
+pgfplotstableshared.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsdeque.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.data.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.verb.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfl
+ibrarypgfplots.surfshading.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+brarypgfplots.surfshading.pgfsys-xetex.def
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+brarypgfplots.surfshading.pgfsys-dvipdfmx.def))))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolormap.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolor.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotss
+tackedplots.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsp
+lothandlers.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplothandler.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplotimage.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+scaling.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+oordprocessing.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+errorbars.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+markers.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotst
+icks.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+paths.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uledecorations.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathmorphing.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathreplacing.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
+librarypgfplots.contourlua.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryplotmarks.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplotmarks.code.tex)))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarycalc.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryshapes.geometric.code.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shap
+es\pgflibraryshapes.geometric.code.tex))
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryarrows.meta.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryfit.code.tex)
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarybackgrounds.code.tex) (main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(main.out) (main.out)
+
+Package microtype Warning: Unable to apply patch `footnote' on input line 146.
+
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+(frontmatter/title.tex
+(C:\Users\KIIT0001\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
+) [1]) (frontmatter/certificate.tex [2]) (frontmatter/declaration.tex [3])
+(frontmatter/acknowledgement.tex [4]) (frontmatter/abstract.tex [5])
+(frontmatter/contributors.tex [6]) (main.toc [7] [8] [9]) [10] (main.lof)
+[11] (main.lot [12]) [13] (chapters/01_introduction.tex
+Chapter 1.
+[1] [2] [3] [4]) (chapters/02_literature_review.tex [5]
+Chapter 2.
+[6] [7]) (chapters/03_requirements.tex [8] [9]
+Chapter 3.
+[10]) (chapters/04_architecture.tex [11] [12] [13] [14] [15]
+Chapter 4.
+(figures/fig_architecture.tex) (figures/fig_dfd.tex) [16] [17] [18] [19])
+(chapters/05_server_storage.tex [20] [21]
+Chapter 5.
+(figures/fig_schema.tex) [22] [23] [24]) (chapters/06_conversation_engine.tex
+[25] [26]
+Chapter 6.
+[27] (figures/fig_turn.tex) [28] [29] [30]) (chapters/07_gemini.tex [31]
+Chapter 7.
+[32] (figures/fig_breaker.tex) [33]) (chapters/08_sync_admin_deploy.tex
+[34] [35]
+Chapter 8.
+(figures/fig_merge.tex) [36] [37] [38]) (chapters/09_evaluation.tex [39]
+Chapter 9.
+[40] [41] (figures/fig_eval.tex) [42] [43]) (chapters/10_security_testing.tex
+[44]
+Chapter 10.
+[45] [46]) (chapters/11_standards.tex [47]
+Chapter 11.
+[48] [49]) (chapters/12_conclusion.tex [50]
+Chapter 12.
+(chapters/12a_limits_future.tex [51] [52] [53]))
+(chapters/appendix_a_structure.tex [54]
+Appendix A.
+) (chapters/appendix_a_tree.tex [55]) [56] (bibliography.tex [57]) [58]
+xelatex: major issue: So far, you have not checked for MiKTeX updates.
+(main.aux) )
+Output written on main.xdv (71 pages, 1469292 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Log file says output to 'main.xdv'
+Latexmk: applying rule 'xdvipdfmx'...
+Rule 'xdvipdfmx':  Reasons for rerun
+Changed files or newly in use/created:
+  main.xdv
+Category 'changed_source_rules':
+  xelatex
+Category 'no_dest':
+  xdvipdfmx
+
+------------
+Run number 1 of rule 'xdvipdfmx'
+------------
+------------
+Running 'xdvipdfmx -E -o "main.pdf"  "main.xdv"'
+------------
+main.xdv -> main.pdf
+[1][2][3][4][5][6][7][8][9][10][11][12][13][14
+xdvipdfmx:warning: Object @page.1 already defined.
+][15][16][17][18][19][20][21][22][23][24][25][26][27][28][29][30][31][32][33][34][35][36][37][38][39][40][41][42][43][4
+4][45][46][47][48][49][50][51][52][53][54][55][56][57][58][59][60][61][62][63][64][65][66][67][68][69][70][71]
+415109 bytes written
+xdvipdfmx: major issue: So far, you have not checked for MiKTeX updates.
+Latexmk: All targets (main.xdv main.pdf) are up-to-date
+
+Reverting Windows console CPs to (in,out) = (65001,65001)
+latexmk: major issue: So far, you have not checked for MiKTeX updates.

@@ -1,0 +1,9 @@
+\chapter{Backend API and Gemini Integration}
+\section{API Design}
+The backend exposes routes for signup, login, logout, account deletion, renaming, password changes, session revocation, user data, Gemini settings and topic events. JSON responses use stable status codes and a small set of error codes.
+
+\section{Gemini Proxy}
+The browser never receives the Gemini API key. The server encrypts each saved key and stores it as a per-account secret. It forwards a validated model name and response prompt to Gemini, with a 30-second timeout and a 30-request-per-user-per-minute limit.
+
+\section{Fallback and Circuit Breaker}
+Gemini is used only when the user has enabled it and a valid key exists. The browser circuit breaker temporarily stops model calls after repeated failures. If Gemini times out, is unavailable or returns an invalid response, the application labels the fallback and uses the curated offline engine.

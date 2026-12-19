@@ -1,0 +1,24 @@
+\chapter{System Architecture}
+\section{Component View}
+The browser contains the presentation layer and an offline conversation engine. \texttt{server.py} contains routing, authentication, database access, encryption, throttling and Gemini proxy endpoints. The Vercel entry point forwards requests to the same handler. Turso is used through an adapter in hosted mode.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm, every node/.style={font=\small}]
+\node[ext] (browser) {Browser UI\\HTML/CSS/JavaScript};
+\node[proc, below=of browser] (api) {Python HTTP Handler\\Routes and sessions};
+\node[decision, below left=1.3cm and 1.0cm of api] (sqlite) {SQLite};
+\node[decision, below right=1.3cm and 1.0cm of api] (turso) {Turso};
+\node[proc, below=of api, yshift=-2.5cm] (engine) {Offline dialogue engine};
+\node[ext, right=2.2cm of api] (gemini) {Google Gemini\\optional};
+\draw[flow] (browser) -- (api);
+\draw[flow] (api) -- (sqlite);
+\draw[flow] (api) -- (turso);
+\draw[flow] (api) -- (engine);
+\draw[flow] (api) -- (gemini);
+\end{tikzpicture}
+\caption{GitaSaarthi system architecture}
+\end{figure}
+
+\section{Request Flow}
+A browser request is first checked for route permissions and HTTP method. API routes validate JSON shape and request size, enforce CSRF and origin rules, resolve the session and then perform the requested database operation. Static routes are restricted to approved directories.

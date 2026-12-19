@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2f1a2781-3448-4157-ab59-ba20f6bc660d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\KIIT0001\\Desktop\\MENTAL HEALTH\\.archify\\architecture-gitasaarthi-system-20261210-001800\\candidate.json",
+  "output": "C:\\Users\\KIIT0001\\Desktop\\MENTAL HEALTH\\.archify\\architecture-gitasaarthi-system-20261210-001800\\gitasaarthi-system.html",
+  "specification": {
+    "sha256": "5b7328db3d76fc31aa543967b8524ddcb489b4cc93610ddfbd099bfc983a74dd",
+    "bytes": 5517
+  },
+  "artifact": {
+    "sha256": "cc429a62a1af24bcc308eb0250c972dbc2d12f8fe17bd07ecbf3d5df2ff630df",
+    "bytes": 958622
+  }
+}

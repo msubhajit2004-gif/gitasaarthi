@@ -1,0 +1,15 @@
+\phantomsection\addcontentsline{toc}{chapter}{Abstract}
+\begin{center}
+{\Large\textbf{ABSTRACT}}
+\end{center}
+\vspace{1em}
+
+GitaSaarthi is an account-based mental-health support web application that helps a user reflect on stress, worry or sadness. The system combines a private, deterministic dialogue engine with optional Google Gemini responses and a curated Bhagavad Gita wisdom library. Its user interface uses a quiet reading-room design with one accent colour, large readable text and a distinct Safe Harbor route for crisis support. GitaSaarthi is a reflective support tool and explicitly does not replace medical care, a therapist or emergency help.
+
+The application uses a dependency-light Python HTTP server, SQLite for local storage and Turso for the hosted deployment. Passwords are protected with \texttt{scrypt}; session cookies contain random tokens whose \texttt{SHA-256} hashes alone are stored on the server. The project provides account management, a journal, mood and practice history, revision-aware synchronisation, optional encrypted Gemini credentials, conversation-topic events and an administrator review workflow. An offline understanding layer ranks a user's text against curated topics, detects crisis language and records only topic-level events rather than message text.
+
+The implementation separates the browser experience from server-side state. Browser-only preferences remain in local storage, while account data is synchronised with the server through guarded API calls. Gemini integration has a user-controlled switch, 30-second request timeout, one-minute rate limit and circuit-breaker behaviour. If the external model is unavailable or not enabled, the curated offline engine continues to respond. Security controls include CSRF and origin checks, request-size limits, login and signup throttling, security headers, proxy-aware client-IP handling and audit logging.
+
+The repository includes Python and JavaScript test suites for account data, server routes, data revisions, crisis handling, Gemini retry and circuit-breaker behaviour, the dialogue engine and interface markup. This report describes the product scope, architecture, implementation, testing and limitations. It does not claim clinical effectiveness or equivalence to professional mental-health care.
+
+\clearpage

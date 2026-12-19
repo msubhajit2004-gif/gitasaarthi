@@ -1,0 +1,16 @@
+\phantomsection
+\addcontentsline{toc}{chapter}{Project Contributors}
+\begin{center}
+  {\LARGE \textbf{PROJECT CONTRIBUTORS}}\\[0.8cm]
+\end{center}
+
+\noindent\textbf{Implementation and experiments}
+\begin{itemize}[leftmargin=*, itemsep=8pt]
+  \item \textbf{Aditi Raj:} Secret protection and the model connection of \texttt{ci-heal-backend}: secret redaction, log trimming and cleaning of the text that is sent to GitHub, the HTTP model client with its factory and base interface, and the mock provider that lets the backend run without a real model.
+  \item \textbf{Ananya Mohapatra:} Core engine and decision logic of \texttt{ci-heal-backend}: the orchestrator with timeouts and error recovery, the retry, fix or escalate rules, agreement scoring and patch validation, the classifier and fix generator, the prompts, and the statistics.
+  \item \textbf{Mridusmita Phukan:} Database, dashboard API and deployment of \texttt{ci-heal-backend}: the tables, repositories and sessions, the failures, decisions and health endpoints that the dashboard reads, the settings, and the Dockerfile used for deployment.
+  \item \textbf{Sakshi Priya:} GitHub integration and webhooks of \texttt{ci-heal-backend}: the signature check, duplicate-delivery detection and repository allowlist, the GitHub API client with retries and rate limits, the pull request, issue and job re-run services, and the token checks.
+  \item \textbf{Harsh Raj Agarwal:} Shared with Harsh Raj. The Kaggle model endpoint (Qwen3.8-27B with tensor split, multi-token prediction, the context-size ladder and the tunnel), the 26-node n8n workflow with its retry loop, model fallback and tests, and repository maintenance: launcher scripts, demo app, evaluation harness, documentation and merges.
+  \item \textbf{Harsh Raj:} Shared with Harsh Raj Agarwal. The Kaggle model endpoint (Qwen3.8-27B with tensor split, multi-token prediction, the context-size ladder and the tunnel), the 26-node n8n workflow with its retry loop, model fallback and tests, and repository maintenance: launcher scripts, demo app, evaluation harness, documentation and merges.
+\end{itemize}
+\clearpage

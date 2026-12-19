@@ -1,0 +1,9 @@
+\chapter{Testing and Evaluation}
+\section{Test Strategy}
+The repository runs Python unit tests on SQLite and repeats server tests on a local Turso stub. JavaScript tests use Node's test runner, and an additional syntax pass checks every browser script. Optional Playwright smoke tests cover the browser routes and a two-device account scenario.
+
+\section{Key Test Areas}
+The suites include password and session behaviour, account data revision conflicts, journal and mood operations, rate limiting, hosted database compatibility, crisis detection, Gemini retries and circuit-breaker behaviour, markup, and the offline understanding engine.
+
+\section{Execution}
+The aggregate command is \texttt{python check.py}. It runs every \texttt{tests/test\_*} Python suite, the server suite against the Turso stub, all \texttt{tests/*.test.js} suites and a JavaScript syntax check. Browser smoke tests are explicitly selected with \texttt{--e2e}.

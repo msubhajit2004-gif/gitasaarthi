@@ -1,0 +1,3 @@
+Built GitaSaarthi — a private, zero-dependency web app that pairs Bhagavad Gita verses with short CBT practices for a steadier mind.
+
+https://gitasaarthi-gray.vercel.app

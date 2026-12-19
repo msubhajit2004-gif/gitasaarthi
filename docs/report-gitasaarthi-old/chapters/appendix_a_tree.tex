@@ -1,0 +1,15 @@
+\chapter{Build and Test Commands}
+\section{Run Locally}
+\begin{lstlisting}[language=bash]
+python server.py
+\end{lstlisting}
+
+\section{Test the Repository}
+\begin{lstlisting}[language=bash]
+python check.py
+python check.py --e2e
+node --test tests/*.test.js
+\end{lstlisting}
+
+\section{Deploy to Vercel}
+The repository contains \texttt{vercel.json}, and \texttt{api/index.py} routes every request through \texttt{server.Handler}. Configure \texttt{TURSO\_DATABASE\_URL}, \texttt{TURSO\_AUTH\_TOKEN} and \texttt{GITASAARTHI\_MASTER\_KEY} in the Vercel project.

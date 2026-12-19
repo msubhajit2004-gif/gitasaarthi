@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "historyId": "0684e8ca-81a0-478d-a7e9-d53a50e57d69",
+  "currentRevision": "8e6e2a81-7061-49ca-a737-6e070d2266a9",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "8565c5d63d71122defbeda199e64b0d408000d5b81e09b06835022081399c31e",
+      "content": "C:\\Users\\KIIT0001\\.cache\\hyperframes\\history\\0684e8ca-81a0-478d-a7e9-d53a50e57d69\\blobs\\85\\8565c5d63d71122defbeda199e64b0d408000d5b81e09b06835022081399c31e"
+    }
+  },
+  "revisions": {
+    "dff39719-18dd-473d-b79c-e8dfc230b54a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796828824586,
+      "endedAt": 1796828824593,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\KIIT0001\\.cache\\hyperframes\\history\\0684e8ca-81a0-478d-a7e9-d53a50e57d69\\blobs\\ae\\ae78d9cc4ee7f3c90bf9353165250d0667a7ea8dab2bb9ed9ecd729cb3e5f836",
+          "after": "C:\\Users\\KIIT0001\\.cache\\hyperframes\\history\\0684e8ca-81a0-478d-a7e9-d53a50e57d69\\blobs\\24\\24441bcb5e150ed78d5a4eefcff65031216b76055ee463a30ec2ea4846be90f3"
+        }
+      }
+    },
+    "8e6e2a81-7061-49ca-a737-6e070d2266a9": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796828858278,
+      "endedAt": 1796828858281,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\KIIT0001\\.cache\\hyperframes\\history\\0684e8ca-81a0-478d-a7e9-d53a50e57d69\\blobs\\24\\24441bcb5e150ed78d5a4eefcff65031216b76055ee463a30ec2ea4846be90f3",
+          "after": "C:\\Users\\KIIT0001\\.cache\\hyperframes\\history\\0684e8ca-81a0-478d-a7e9-d53a50e57d69\\blobs\\85\\8565c5d63d71122defbeda199e64b0d408000d5b81e09b06835022081399c31e"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "8e6e2a81-7061-49ca-a737-6e070d2266a9",
+      "id": "a4486048-c7d0-4479-91d6-23d438f25dd9"
+    },
+    "revisions": {
+      "dff39719-18dd-473d-b79c-e8dfc230b54a": [
+        {
+          "id": "960b8189-402e-48d1-9518-c56179884aaf",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796828843897,
+          "contentHash": "c81c9f65145e4b7a497104c91a8a2671e0c81df71b6ae072df726ae7aff75313",
+          "revision": "dff39719-18dd-473d-b79c-e8dfc230b54a",
+          "inputFingerprint": "8ff703e02ae9cd228edd95a34dcc1de7dcf7a5715622f4ef08dade1723ddcf88",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "78b41b45-46f1-46e8-b779-ad2e7469aa99"
+        }
+      ],
+      "8e6e2a81-7061-49ca-a737-6e070d2266a9": [
+        {
+          "id": "a4486048-c7d0-4479-91d6-23d438f25dd9",
+          "scope": "project",
+          "report": "C:\\Users\\KIIT0001\\Desktop\\MENTAL HEALTH\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\a4486048-c7d0-4479-91d6-23d438f25dd9.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796828877778,
+          "contentHash": "186b429afe07486e7717145fc74c6eabf30b1403b7e0a4f7d36ea3104ac78664",
+          "revision": "8e6e2a81-7061-49ca-a737-6e070d2266a9",
+          "inputFingerprint": "bbfbc52ad717ba67722d3a15369f300a107a02600d3693d7c23a5a0405c001b2",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "9d3980bd-ad46-40fa-9a34-25b0e34c6423",
+        "scope": "project",
+        "report": "C:\\Users\\KIIT0001\\Desktop\\MENTAL HEALTH\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\9d3980bd-ad46-40fa-9a34-25b0e34c6423.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": true,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796828809576,
+        "contentHash": "df18a5db48519129aaa173f5913cdb80129c9bfa86b63390e1f72bbd62b92844",
+        "revision": null,
+        "inputFingerprint": "8c6a1301b7e91a1b508c5825c2888ba01cec18f5784a7fa125e09f344e5807b5",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "78b41b45-46f1-46e8-b779-ad2e7469aa99",
+      "completedAt": 1796828953321,
+      "output": "C:\\Users\\KIIT0001\\Desktop\\MENTAL HEALTH\\brag-output\\brag.mp4",
+      "status": "completed",
+      "revision": "8e6e2a81-7061-49ca-a737-6e070d2266a9"
+    },
+    "retainedRevisions": [
+      "8e6e2a81-7061-49ca-a737-6e070d2266a9"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

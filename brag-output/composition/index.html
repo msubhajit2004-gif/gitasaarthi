@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>GitaSaarthi — Launch Video</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+Devanagari:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep: #05070d;
+      --bg: #070a13;
+      --card: #0e1220;
+      --raised: #171c2b;
+      --page: #16130e;
+      --line: rgba(226, 232, 240, 0.12);
+      --text: #e2e8f0;
+      --text-2: #a3aec2;
+      --text-3: #7c879b;
+      --accent: #f59e0b;
+      --accent-line: rgba(245, 158, 11, 0.38);
+      --accent-wash: rgba(245, 158, 11, 0.1);
+      --sans: "Instrument Sans", system-ui, sans-serif;
+      --serif: "Newsreader", Georgia, serif;
+      --deva: "Noto Serif Devanagari", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.06) 0%, rgba(7, 10, 19, 0) 60%), var(--bg);
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Scene 1: Hook */
+    .diya {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 32px 10px rgba(245, 158, 11, 0.45), 0 0 80px 24px rgba(245, 158, 11, 0.18);
+      margin-bottom: 44px;
+    }
+
+    .hook-line {
+      font-family: var(--serif);
+      font-size: 84px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .hook-sub {
+      font-family: var(--serif);
+      font-size: 64px;
+      font-weight: 400;
+      color: var(--accent);
+      margin-top: 16px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    /* Scene 2: Emotional Compass + Composer */
+    .app-shell {
+      width: 1240px;
+      background: rgba(14, 18, 32, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 44px 52px;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+
+    .brand-deva {
+      font-family: var(--deva);
+      font-size: 36px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .brand-pill {
+      font-size: 18px;
+      color: var(--text-2);
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(226, 232, 240, 0.04);
+    }
+
+    .compass-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .chip {
+      font-size: 26px;
+      padding: 16px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(226, 232, 240, 0.05);
+      color: var(--text-2);
+    }
+
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent-wash);
+      color: var(--accent);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.22);
+    }
+
+    .composer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 28px;
+    }
+
+    .composer-text {
+      font-size: 28px;
+      color: var(--text);
+    }
+
+    .send-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b0d14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    /* Scene 3: Verse + CBT Practice */
+    .result-layout {
+      width: 1320px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .verse-card {
+      background: var(--page);
+      border: 1px solid var(--accent-line);
+      border-radius: 28px;
+      padding: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .verse-sanskrit {
+      font-family: var(--deva);
+      font-size: 42px;
+      line-height: 1.45;
+      color: var(--accent);
+    }
+
+    .verse-translation {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .verse-ref {
+      font-size: 20px;
+      color: var(--text-3);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cbt-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cbt-label {
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .cbt-text {
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .breath-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .breath-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-wash);
+    }
+
+    .breath-label {
+      font-size: 20px;
+      color: var(--text-2);
+    }
+
+    /* Scene 4: Outro */
+    .outro-claim {
+      font-family: var(--serif);
+      font-size: 62px;
+      color: var(--text);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .outro-brand {
+      font-family: var(--deva);
+      font-size: 48px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .outro-url {
+      font-size: 26px;
+      color: var(--text-2);
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage" data-composition-id="gitasaarthi-brag" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+    <!-- Scene 1: 0s - 3s -->
+    <section class="scene" id="scene-1">
+      <div class="diya" id="diya"></div>
+      <div class="hook-line" id="hook-1">Your mind is loud.</div>
+      <div class="hook-sub" id="hook-2">Here is a quiet room.</div>
+    </section>
+
+    <!-- Scene 2: 3s - 9s -->
+    <section class="scene" id="scene-2">
+      <div class="app-shell">
+        <div class="app-header">
+          <div class="brand-deva">गीता सारथी</div>
+          <div class="brand-pill">Start from a feeling</div>
+        </div>
+        <div class="compass-grid" id="compass-grid">
+          <div class="chip">Burnt out</div>
+          <div class="chip">Racing mind</div>
+          <div class="chip">Fear of failure</div>
+          <div class="chip" id="chip-overthinking">Overthinking</div>
+          <div class="chip">Perfectionism</div>
+          <div class="chip">Deep loneliness</div>
+        </div>
+        <div class="composer-box">
+          <div class="composer-text" id="composer-text">Write what is on your mind</div>
+          <div class="send-btn">↑</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: 9s - 16s -->
+    <section class="scene" id="scene-3">
+      <div class="result-layout">
+        <div class="verse-card" id="verse-card">
+          <div class="verse-sanskrit" lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।</div>
+          <div class="verse-translation">"You have a right to your prescribed duty, but never to the fruits of action."</div>
+          <div class="verse-ref">Bhagavad Gita 2.47</div>
+        </div>
+        <div class="cbt-card" id="cbt-card">
+          <div>
+            <div class="cbt-label">CBT Practice</div>
+            <div class="cbt-text">Separate effort from outcome — name one action within your control today.</div>
+          </div>
+          <div class="breath-row">
+            <div class="breath-circle" id="breath-circle"></div>
+            <div class="breath-label">Match your breath to settle</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4: 16s - 20s -->
+    <section class="scene" id="scene-4">
+      <div class="outro-claim">Curated wisdom, offline and private.</div>
+      <div class="outro-brand">गीता सारथी · GitaSaarthi</div>
+      <div class="outro-url">gitasaarthi-gray.vercel.app</div>
+    </section>
+  </div>
+
+  <script>
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const ease = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+    function renderAt(t) {
+      const s1 = document.getElementById('scene-1');
+      const s2 = document.getElementById('scene-2');
+      const s3 = document.getElementById('scene-3');
+      const s4 = document.getElementById('scene-4');
+
+      // Scene 1: 0 - 3s (already visible at t=0 for thumbnail)
+      const s1In = 1;
+      const s1Out = 1 - ease((t - 2.6) / 0.4);
+      s1.style.opacity = t < 3.1 ? s1In * s1Out : 0;
+      const h2 = document.getElementById('hook-2');
+      const h2Prog = ease((t - 1.1) / 0.45);
+      h2.style.opacity = h2Prog;
+      h2.style.transform = `translateY(${(1 - h2Prog) * 18}px)`;
+
+      // Scene 2: 3 - 9s
+      const s2In = ease((t - 3.0) / 0.45);
+      const s2Out = 1 - ease((t - 8.6) / 0.4);
+      s2.style.opacity = (t >= 2.9 && t < 9.1) ? s2In * s2Out : 0;
+      const chip = document.getElementById('chip-overthinking');
+      if (t >= 4.8) chip.classList.add('active'); else chip.classList.remove('active');
+      const comp = document.getElementById('composer-text');
+      if (t >= 5.6) {
+        const msg = "I can't stop overthinking";
+        const chars = Math.floor(clamp((t - 5.6) / 1.4, 0, 1) * msg.length);
+        comp.textContent = msg.slice(0, chars) || "Write what is on your mind";
+      } else {
+        comp.textContent = "Write what is on your mind";
+      }
+
+      // Scene 3: 9 - 16s
+      const s3In = ease((t - 9.0) / 0.5);
+      const s3Out = 1 - ease((t - 15.6) / 0.4);
+      s3.style.opacity = (t >= 8.9 && t < 16.1) ? s3In * s3Out : 0;
+      const breath = document.getElementById('breath-circle');
+      const pulse = 1 + 0.22 * Math.sin((t - 9.0) * 1.6);
+      breath.style.transform = `scale(${pulse})`;
+
+      // Scene 4: 16 - 20s
+      const s4In = ease((t - 16.0) / 0.5);
+      const s4Out = 1 - ease((t - 19.4) / 0.6);
+      s4.style.opacity = t >= 15.9 ? s4In * s4Out : 0;
+    }
+
+    window.__seekTo = renderAt;
+    window.__timelines = window.__timelines || {};
+    window.__timelines["gitasaarthi-brag"] = {
+      _t: 0,
+      _d: 20,
+      duration() { return this._d; },
+      totalDuration() { return this._d; },
+      time(v) { if (v !== undefined) { this._t = v; renderAt(v); return this; } return this._t; },
+      seek(v) { this._t = v; renderAt(v); return this; },
+      pause() { return this; },
+      paused() { return true; },
+      progress(v) { if (v !== undefined) { return this.seek(v * this._d); } return this._t / this._d; }
+    };
+    renderAt(0);
+  </script>
+</body>
+</html>

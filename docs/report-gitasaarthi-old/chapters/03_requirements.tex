@@ -1,0 +1,17 @@
+\chapter{System Requirements}
+\section{Functional Requirements}
+\begin{enumerate}[leftmargin=*]
+  \item The system shall create and authenticate local accounts.
+  \item A signed-in user shall chat with the offline dialogue engine.
+  \item The system shall return a relevant verse and short practice for supported topics.
+  \item The system shall store journal entries, mood check-ins, practice history and the last topic.
+  \item The user shall be able to enable or disable optional Gemini responses.
+  \item The system shall show Safe Harbor when crisis language is detected.
+  \item Administrators shall review crisis-event summaries without receiving message text.
+\end{enumerate}
+
+\section{Non-Functional Requirements}
+The application shall separate public, signed-in and administrator routes; protect passwords and API credentials; avoid storing message text; limit request size and login attempts; provide responsive layouts; and work with reduced motion and keyboard navigation. Deployment shall use HTTPS and secure cookies.
+
+\section{Hardware and Software Requirements}
+A local deployment requires Python 3.8 or later and OpenSSL scrypt support. A modern browser is required for the interface. The hosted deployment requires Vercel, a Turso database, a master key and the environment variables listed in the repository README.

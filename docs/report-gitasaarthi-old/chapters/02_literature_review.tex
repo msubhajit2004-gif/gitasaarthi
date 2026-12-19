@@ -1,0 +1,23 @@
+\chapter{Literature and Technology Review}
+\section{Digital Mental-Health Support}
+Digital mental-health tools generally fall into self-help resources, symptom tracking, synchronous or asynchronous counselling and crisis navigation. Low-intensity tools such as mood tracking and breathing exercises can support reflection, but they should clearly communicate their limits. This project follows a ``support, not diagnosis'' model and makes professional help visible through Safe Harbor.
+
+\section{Cognitive Behavioural Elements}
+The four-step practice included in the curated dialogue is based on a simple self-reflection pattern: identify the situation, challenge an unhelpful belief, consider a constructive perspective and take a small next step. This is an educational feature. The system does not claim to deliver a validated therapy.
+
+\section{Selected Technologies}
+The server is written in Python using only the standard library, with \texttt{http.server}, \texttt{sqlite3}, \texttt{hashlib.scrypt} and \texttt{urllib}. The browser uses HTML, CSS and JavaScript. SQLite is used for local development and Turso provides the hosted database abstraction. Google Gemini is optional and all saved Gemini credentials are handled by the server.
+
+\section{Technology Comparison}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}}
+\toprule
+\textbf{Area} & \textbf{Chosen approach} & \textbf{Reason} \\
+\midrule
+Backend & Python standard library & Simple deployment and no server framework dependency \\
+Local database & SQLite & Portable account and data storage \\
+Hosted database & Turso adapter & Cloud persistence compatible with Vercel \\
+Dialogue & Offline deterministic engine & Works when external AI is unavailable \\
+Optional AI & Google Gemini & Open-ended response support selected by the user \\
+\bottomrule
+\caption{Technology choices}
+\end{longtable}

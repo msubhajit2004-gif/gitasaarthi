@@ -1,0 +1,9 @@
+\chapter{Conversation Engine}
+\section{Offline Understanding}
+\texttt{understand.js} uses a deterministic text classifier. It recognises greetings, questions, off-topic requests and crisis language. It ranks a supported emotional topic by comparing the message with the curated wisdom library.
+
+\section{Dialogue States}
+\texttt{dialogue.js} moves the conversation through feeling identification, clarification, reflection and a closing step. The rendered reply can contain two questions, an optional verse, commentary and a numbered practice.
+
+\section{Crisis Detection}
+Crisis language is detected before an ordinary answer is returned. The interface renders an accessible crisis card and a fixed link to Safe Harbor. The event recorded by the server contains the topic \texttt{crisis\_shown}, not the user's message.

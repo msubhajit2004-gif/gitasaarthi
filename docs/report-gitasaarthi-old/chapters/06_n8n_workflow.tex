@@ -1,0 +1,9 @@
+\chapter{Database and Data Synchronisation}
+\section{Database Schema}
+The schema contains users, sessions, user data, encrypted secrets and topic-level events. \texttt{user\_data} supports \texttt{practice}, \texttt{moods}, \texttt{journal} and \texttt{last}. Every user-data row includes an update revision.
+
+\section{Revision Conflict Handling}
+Browser changes are marked pending and synchronised through a data API. A write may include \texttt{base\_rev}; if another device has written a newer revision, the server returns an HTTP 409 conflict and the stored value instead of overwriting it. The account client merges or leaves conflicting values according to the local synchronization rules.
+
+\section{Hosted Persistence}
+The Vercel entry point keeps the public origin and CSP behaviour in the Python handler while using a Turso-backed adapter. The deployed data layer is selected by environment variables. Local backup and restore use SQLite files, and the secret master key must be backed up with the database.

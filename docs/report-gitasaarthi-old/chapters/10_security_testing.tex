@@ -1,0 +1,9 @@
+\chapter{Security and Privacy}
+\section{Authentication Security}
+Passwords use scrypt with bounded concurrent hashing. Login and signup attempts are limited. Session identifiers are random and stored as hashes, and account deletion removes dependent sessions, data, events and secrets.
+
+\section{Request Security}
+The server applies CSP, frame denial and permission policy headers. It validates content length, request body shape and origin, and requires a matching CSRF token for state-changing operations. Forwarded addresses are trusted only in a configured proxy or Vercel environment.
+
+\section{Data Minimisation}
+The application does not store the text of conversations. It stores topic names and crisis-event type, so administrators can detect trends without seeing personal messages. Saved Gemini API keys are encrypted at rest and must be used with a 32-byte master key in hosted deployments.
